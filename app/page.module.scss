@@ -1,0 +1,214 @@
+.deck {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #f4efe4;
+}
+
+.header {
+  position: fixed;
+  left: clamp(1.25rem, 3.5vw, 3.4rem);
+  top: clamp(1.9rem, 5vh, 3rem);
+  z-index: 80;
+  width: clamp(270px, 23.5vw, 500px);
+  pointer-events: none;
+  transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.headerLight {
+  filter: brightness(0) invert(1);
+}
+
+.social {
+  position: fixed;
+  left: clamp(0.7rem, 2.2vw, 3rem);
+  bottom: clamp(0.75rem, 2.2vw, 1.6rem);
+  z-index: 90;
+  display: flex;
+  gap: 0.2rem;
+  animation: socialIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.socialBtn {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:first-child {
+    background: transparent;
+  }
+
+  img {
+    display: block;
+    width: 80%;
+    height: 80%;
+    max-width: 40px;
+    max-height: 40px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-8px) scale(1.18);
+    background: #263f9f;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+}
+
+.viewCollection {
+  position: fixed;
+  right: clamp(-42px, -2vw, -28px);
+  bottom: clamp(-46px, -2.4vw, -32px);
+  z-index: 92;
+  display: block;
+  width: clamp(230px, 14.5vw, 300px);
+  aspect-ratio: 254.73 / 221.92;
+  padding: 0;
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+  filter: drop-shadow(0 20px 24px rgba(30, 39, 93, 0.24));
+  cursor: pointer;
+  animation: socialIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-8px) scale(1.035);
+    filter: drop-shadow(0 25px 30px rgba(30, 39, 93, 0.3));
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+}
+
+.viewCollectionSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.viewCollectionShape {
+  fill: #203d99;
+  transition: fill 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.viewCollection:hover .viewCollectionShape,
+.viewCollection:focus-visible .viewCollectionShape {
+  fill: #2e51c9;
+}
+
+.viewCollectionText {
+  fill: #ffffff;
+  font-family: "fot-udmarugo-large-pr6n", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: lowercase;
+  dominant-baseline: middle;
+  text-anchor: middle;
+}
+
+.viewCollectionArrow {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.activeSlide {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.exitingSlide {
+  z-index: 2;
+  opacity: 0;
+}
+
+.inactiveSlide {
+  z-index: 1;
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.75s ease;
+}
+
+.veilShow {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+// No fade / flash for users who prefer reduced motion.
+@media (prefers-reduced-motion: reduce) {
+  .veil,
+  .veilShow {
+    opacity: 0;
+    transition: none;
+  }
+}
+
+@keyframes socialIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .viewCollection {
+    right: -30px;
+    bottom: -34px;
+    width: 190px;
+  }
+
+  .viewCollectionText {
+    font-size: 14px;
+    letter-spacing: 0.16em;
+  }
+
+  .viewCollectionArrow {
+    font-size: 16px;
+  }
+}

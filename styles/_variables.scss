@@ -1,0 +1,50 @@
+// ---------------------------------------------------------------------------
+// Design tokens — light "fluffy" theme (cream + indigo, pastel blobs)
+// ---------------------------------------------------------------------------
+
+// Surfaces
+$color-bg: #fdf1e5; // cream page background
+$color-bg-soft: #f8e8d8; // slightly deeper cream for sections
+$color-card: #fffaf3; // near-white card surface
+
+// Ink / text (indigo is the brand colour)
+$color-ink: #2b2d8f; // primary text + wordmark
+$color-ink-soft: #6d70b8; // muted body text
+
+// Accents + pastel blob palette
+$color-primary: #ff7eb0; // pink
+$color-blue: #8fb0ff;
+$color-purple: #bda4ff;
+$color-peach: #ffb389;
+$color-mint: #7fe0c4;
+
+// Legacy alias kept so any remaining reference still resolves.
+$color-cream: $color-card;
+
+// Radii
+$radius-sm: 12px;
+$radius-md: 20px;
+$radius-lg: 32px;
+$radius-pill: 999px;
+
+// Typography — CSS vars are injected by next/font in the layout.
+$font-display: var(--font-display), "Poppins", system-ui, sans-serif;
+$font-body: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Layout
+$max-width: 1320px;
+$gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+// Breakpoints
+$bp-mobile: 640px;
+$bp-tablet: 1024px;
+$bp-desktop: 1280px;
+
+// Motion
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+// Z-index scale
+$z-preloader: 100;
+$z-nav: 50;
+$z-content: 1;

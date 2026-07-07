@@ -1,0 +1,2535 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.about {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(850px 520px at 8% 4%, rgba(255, 255, 255, 0.9), transparent 62%),
+    radial-gradient(760px 460px at 90% 5%, rgba(255, 255, 255, 0.82), transparent 62%),
+    #f4efe4;
+}
+
+.project {
+  background:
+    radial-gradient(360px 440px at 31% 58%, rgba(245, 164, 157, 0.62), transparent 56%),
+    radial-gradient(350px 250px at 45% 28%, rgba(180, 221, 255, 0.72), transparent 62%),
+    radial-gradient(330px 330px at 82% 67%, rgba(245, 164, 157, 0.58), transparent 56%),
+    #f4efe4;
+}
+
+// Gather scene: a soft beige "hill" — the lower-left wedge is a warmer sand tone,
+// split by a gentle diagonal, matching the reference.
+.gather {
+  background:
+    linear-gradient(118deg, #fde3a9 0% 36%, #fbf6ec 36.4% 100%);
+}
+
+.gather .animalStream,
+.gather .texture,
+.gather .noise {
+  display: none;
+}
+
+.gatherScene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.gatherArc {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.gatherAnimal {
+  --animal-w: clamp(118px, 9.2vw, 178px);
+  --animal-h: clamp(148px, 11.5vw, 222px);
+  position: absolute;
+  display: block;
+  width: var(--animal-w);
+  height: var(--animal-h);
+  margin: calc(var(--animal-h) / -2) 0 0 calc(var(--animal-w) / -2);
+  transform-origin: 50% 50%;
+  cursor: pointer;
+
+  &:hover {
+    z-index: 12;
+  }
+}
+
+.gatherGirl {
+  position: absolute;
+  left: 50%;
+  bottom: -72%;
+  z-index: 5;
+  width: min(760px, 39vw);
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 18px 26px rgba(31, 34, 70, 0.14));
+}
+
+.gatherCopy {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 4.5rem);
+  bottom: clamp(3.5rem, 10vh, 7rem);
+  z-index: 12;
+  color: #2b3f98;
+  font-family: $font-display;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  line-height: 2.28;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
+
+  p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.12em;
+    font-size: clamp(1.05rem, 1.56vw, 1.7rem);
+  }
+}
+
+// Intro particle icon, occupying the same box as its animal. Cropped from
+// particles.webp (a 3x3 grid of fish / paw / star / leaf / bone icons).
+.gatherParticle {
+  position: absolute;
+  inset: 8%;
+  opacity: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("/scene/webp/tex/particles.webp");
+  background-size: 300% 300%;
+  transition: opacity 0.55s ease;
+}
+
+.particle1 {
+  background-position: 0% 0%;
+}
+.particle2 {
+  background-position: 50% 0%;
+}
+.particle3 {
+  background-position: 100% 0%;
+}
+.particle4 {
+  background-position: 0% 50%;
+}
+.particle5 {
+  background-position: 50% 50%;
+}
+.particle6 {
+  background-position: 100% 50%;
+}
+.particle7 {
+  background-position: 0% 100%;
+}
+
+// Animals fade in by default; the particle sits hidden behind them.
+.gatherAnimal .animalB {
+  opacity: 1;
+  transition: opacity 0.72s ease 0.16s;
+}
+
+// During the intro: show the particle icons, hide the animals.
+.gatherArcIntro {
+  .animalB {
+    opacity: 0;
+  }
+
+  .gatherParticle {
+    opacity: 1;
+  }
+}
+
+.network {
+  background: linear-gradient(180deg, #090060 0%, #16106d 48%, #b987ff 100%);
+}
+
+.gallery {
+  background: #050517;
+}
+
+.brand {
+  background: #f4efe4;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  will-change: transform, opacity;
+}
+
+.logo {
+  position: absolute;
+  left: clamp(1.5rem, 4vw, 4rem);
+  top: clamp(3.5rem, 8vh, 5.4rem);
+  z-index: 6;
+  width: clamp(330px, 30vw, 680px);
+  height: auto;
+}
+
+.network .logo {
+  filter: brightness(0) invert(1);
+}
+
+.walkGroup {
+  position: absolute;
+  left: 0;
+  top: 82%;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 5rem);
+  width: max-content;
+  animation: walkGroupMove 15s linear infinite;
+  will-change: transform;
+}
+
+.copy {
+  position: relative;
+  width: min(980px, 54vw);
+  color: #2b3f98;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  h2,
+  p {
+    margin: 0;
+    font-family: $font-display;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-shadow: 0 5px 18px rgba(255, 255, 255, 0.58);
+  }
+
+  h2 {
+    margin-bottom: 1.8rem;
+    font-size: clamp(1.45rem, 2.5vw, 2.55rem);
+    line-height: 1.8;
+  }
+
+  p {
+    font-size: clamp(1rem, 1.75vw, 1.85rem);
+    line-height: 2.4;
+  }
+}
+
+.projectCopy {
+  position: relative;
+  z-index: 5;
+  min-width: min(960px, 51vw);
+  color: #2b3f98;
+  font-family: $font-display;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.72;
+  text-align: center;
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.78),
+    0 12px 24px rgba(32, 61, 153, 0.16);
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: clamp(1.95rem, 2.45vw, 3rem);
+  }
+
+  p {
+    margin-top: clamp(1.8rem, 3.6vh, 3.2rem);
+    font-size: clamp(1.45rem, 2vw, 2.35rem);
+  }
+}
+
+.network .copy {
+  width: min(620px, 36vw);
+  color: #ffffff;
+
+  h2,
+  p {
+    text-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.brandScene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background:
+    radial-gradient(760px 460px at 50% 58%, rgba(255, 255, 255, 0.64), transparent 68%),
+    #f4efe4;
+}
+
+.brandWord,
+.brandHuman {
+  position: absolute;
+}
+
+.brandWord {
+  left: 50%;
+  top: 42%;
+  z-index: 5;
+  display: block;
+  width: min(1680px, 86vw);
+  height: auto;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.brandHuman {
+  left: 50%;
+  top: 62%;
+  z-index: 6;
+  width: min(900px, 58vw);
+  height: auto;
+  clip-path: inset(0 0 15% 0);
+  transform: translate(-50%, -50%) rotate(-90deg);
+  filter: drop-shadow(0 18px 20px rgba(31, 34, 70, 0.12));
+  animation: brandHumanWalk 2.8s ease-in-out infinite;
+  transform-origin: 50% 39%;
+}
+
+.spaceScene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(75, 58, 190, 0.4), transparent 34%),
+    radial-gradient(circle at 24% 80%, rgba(111, 38, 160, 0.5), transparent 30%),
+    linear-gradient(180deg, #070722 0%, #10115a 50%, #56308b 100%);
+}
+
+.spacePlanet,
+.orbitLine,
+.dottedOrbit,
+.spaceDot,
+.spaceStar,
+.imageStar,
+.bubbleAnimal,
+.spaceHuman,
+.spaceCopy {
+  position: absolute;
+}
+
+.spacePlanet {
+  display: block;
+  z-index: 2;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: saturate(1.08);
+  will-change: transform;
+}
+
+.spacePlanetOne {
+  left: 2%;
+  top: 6%;
+  width: min(430px, 23vw);
+  aspect-ratio: 1;
+  border-radius: 0;
+  background-image: url("/scene/webp/tex/planets/planet-4.webp");
+}
+
+.spacePlanetTwo {
+  left: 39%;
+  top: 30%;
+  width: min(340px, 18vw);
+  background-image: url("/scene/webp/tex/planets/planet-5.webp");
+  animation: planetSpinCounter 54s linear infinite;
+}
+
+.spacePlanetThree {
+  right: 3%;
+  bottom: -4%;
+  width: min(390px, 20vw);
+  background-image: url("/scene/webp/tex/planets/planet-2.webp");
+}
+
+.spacePlanetFour {
+  right: 5%;
+  top: 8%;
+  width: min(300px, 16vw);
+  aspect-ratio: 1;
+  border-radius: 0;
+  background-image: url("/scene/webp/tex/planets/planet-3.webp");
+}
+
+.spacePlanetFive {
+  left: 11%;
+  bottom: 3%;
+  width: min(210px, 10.5vw);
+  background-image: url("/scene/webp/tex/planets/planet-1.webp");
+}
+
+.orbitLine {
+  z-index: 1;
+  border: 5px solid rgba(255, 255, 255, 0.9);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbitLineOne {
+  left: -1%;
+  top: 11%;
+  width: min(520px, 29vw);
+  aspect-ratio: 1 / 0.58;
+  rotate: -25deg;
+  border-style: dotted;
+  border-width: 4px;
+  border-top-color: rgba(255, 255, 255, 0.86);
+  border-right-color: rgba(255, 255, 255, 0.86);
+}
+
+.orbitLineTwo {
+  right: 3%;
+  bottom: 6%;
+  width: min(430px, 24vw);
+  aspect-ratio: 1 / 0.55;
+  rotate: 18deg;
+  border-style: dotted;
+  border-width: 4px;
+  border-top-color: rgba(255, 255, 255, 0.86);
+  border-right-color: rgba(255, 255, 255, 0.86);
+}
+
+.orbitLineThree {
+  right: 9%;
+  top: 16%;
+  width: min(260px, 14vw);
+  aspect-ratio: 1 / 0.55;
+  rotate: 22deg;
+  border-style: dotted;
+  border-width: 4px;
+  border-top-color: rgba(255, 255, 255, 0.86);
+  border-right-color: rgba(255, 255, 255, 0.86);
+}
+
+.spaceOrbitPlanet {
+  z-index: 1;
+  display: block;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+  opacity: 0.96;
+}
+
+.spaceOrbitPlanetOne {
+  left: -7%;
+  top: -11%;
+  width: min(560px, 31vw);
+  background-image: url("/scene/webp/tex/planets/planet-7.webp");
+}
+
+.spaceOrbitPlanetTwo {
+  right: -6%;
+  top: -7%;
+  width: min(420px, 23vw);
+  background-image: url("/scene/webp/tex/planets/planet-8.webp");
+}
+
+.spaceOrbitPlanetThree {
+  right: -10%;
+  bottom: -8%;
+  width: min(520px, 28vw);
+  background-image: url("/scene/webp/tex/planets/planet-9.webp");
+}
+
+.spaceDot {
+  z-index: 2;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.spaceDotOne {
+  left: 8%;
+  top: 12%;
+}
+
+.spaceDotTwo {
+  right: 8%;
+  top: 10%;
+}
+
+.spaceDotThree {
+  right: 10%;
+  bottom: 14%;
+}
+
+.spaceStar {
+  z-index: 2;
+  width: 24px;
+  aspect-ratio: 1;
+  background: #ffffff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.spaceStarOne {
+  left: 62%;
+  top: 48%;
+}
+
+.spaceStarTwo {
+  left: 43%;
+  top: 72%;
+}
+
+.spaceStarThree {
+  left: 78%;
+  top: 63%;
+  width: 28px;
+}
+
+.spaceStarFour {
+  left: 36%;
+  top: 30%;
+  width: 18px;
+}
+
+.spaceStarFive {
+  right: 17%;
+  top: 23%;
+  width: 20px;
+}
+
+.imageStar {
+  z-index: 2;
+  display: block;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  animation: starTwinkle 2.8s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+.imageStarBigOne {
+  left: 61%;
+  top: 51%;
+  width: 42px;
+  background-image: url("/scene/webp/tex/planets/star-big.webp");
+}
+
+.imageStarBigTwo {
+  right: 12%;
+  bottom: 29%;
+  width: 34px;
+  background-image: url("/scene/webp/tex/planets/star-big.webp");
+  animation-delay: -1.4s;
+}
+
+.imageStarSmallOne {
+  left: 27%;
+  bottom: 24%;
+  width: 18px;
+  background-image: url("/scene/webp/tex/planets/star-small.webp");
+  animation-delay: -0.8s;
+}
+
+.imageStarSmallTwo {
+  right: 24%;
+  top: 47%;
+  width: 16px;
+  background-image: url("/scene/webp/tex/planets/star-small.webp");
+  animation-delay: -2.1s;
+}
+
+.bubbleAnimal {
+  --bubble-size: clamp(155px, 10.8vw, 235px);
+  --animal-w: clamp(165px, 11.8vw, 260px);
+  --animal-h: clamp(206px, 14.75vw, 325px);
+  z-index: 3;
+  display: block;
+  // Helmet and animal are sized independently so the animal can hang below the
+  // glass like the reference.
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  overflow: visible;
+  cursor: pointer;
+  animation: bubbleFloat 12s linear infinite;
+  transition: filter 0.48s $ease-out-expo;
+
+  // The animal, sitting behind the glass so the rim frames it.
+  .animal {
+    left: 50%;
+    top: 78%;
+    z-index: 1;
+    width: var(--animal-w);
+    height: var(--animal-h);
+    transform: translate(-50%, -50%) scale(1.12);
+    transition: transform 0.62s $ease-out-expo, filter 0.62s $ease-out-expo;
+    will-change: transform, filter;
+  }
+
+  // The glass bubble rendered in front of the animal.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: url("/scene/webp/tex/helmet.webp") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  &:hover {
+    z-index: 9;
+  }
+}
+
+.galleryScene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 35% 102%, rgba(64, 241, 225, 0.5), transparent 18%),
+    radial-gradient(circle at 58% 112%, rgba(252, 58, 201, 0.55), transparent 20%),
+    radial-gradient(circle at 93% 85%, rgba(86, 255, 96, 0.44), transparent 12%),
+    linear-gradient(180deg, #080b32 0%, #030514 72%);
+  perspective: 1100px;
+}
+
+.galleryRoom {
+  position: absolute;
+  inset: -6% -11% -12%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 40%;
+  animation: galleryRoomPan 12s ease-in-out infinite alternate;
+  will-change: transform;
+
+  &::before {
+    position: absolute;
+    left: -8%;
+    right: -8%;
+    bottom: -10%;
+    height: 36%;
+    content: "";
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+    background-size: 64px 64px;
+    opacity: 0.5;
+    transform: rotateX(63deg) translateY(36%);
+    transform-origin: 50% 100%;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 7% 5% auto;
+    height: 64%;
+    content: "";
+    background:
+      radial-gradient(circle at 24% 35%, rgba(74, 255, 231, 0.14), transparent 18%),
+      radial-gradient(circle at 76% 35%, rgba(255, 93, 217, 0.13), transparent 20%),
+      linear-gradient(90deg, transparent 0 22%, rgba(255, 255, 255, 0.08) 22% 22.35%, transparent 22.35% 50%, rgba(255, 255, 255, 0.08) 50% 50.35%, transparent 50.35% 78%, rgba(255, 255, 255, 0.08) 78% 78.35%, transparent 78.35%);
+    opacity: 0.7;
+    transform: translateZ(-260px);
+  }
+}
+
+.galleryPedestal,
+.galleryFrame,
+.galleryFloatAnimal,
+.galleryCopy {
+  position: absolute;
+}
+
+.galleryPedestal {
+  z-index: 1;
+  bottom: 3%;
+  display: block;
+  border-radius: 50% / 18%;
+  filter: saturate(1.1);
+}
+
+.galleryPedestalOne {
+  left: 18%;
+  width: min(520px, 31vw);
+  height: min(150px, 8vw);
+  background: linear-gradient(180deg, #50eee8, #32b4e1);
+}
+
+.galleryPedestalTwo {
+  right: 0;
+  bottom: 5%;
+  width: min(300px, 17vw);
+  height: min(120px, 7vw);
+  background: linear-gradient(180deg, #6af15e, #38d74e);
+}
+
+.galleryFrame {
+  z-index: 4;
+  width: min(360px, 20vw);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  border-radius: 2rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(241, 236, 255, 0.95));
+  border: 4px solid rgba(131, 255, 255, 0.92);
+  box-shadow: 0 40px 70px rgba(0, 0, 0, 0.24);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  figcaption {
+    margin-top: 0.35rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: $font-display;
+    font-size: clamp(0.72rem, 0.95vw, 1.05rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+}
+
+.galleryFrame1 {
+  left: 18%;
+  top: 27%;
+  transform: rotateY(-28deg) rotateZ(-3deg) translateZ(0);
+}
+
+.galleryFrame2 {
+  left: 46%;
+  top: 29%;
+  transform: rotateY(0deg) rotateZ(1deg) translateZ(0);
+}
+
+.galleryFrame3 {
+  left: 74%;
+  top: 33%;
+  transform: rotateY(28deg) rotateZ(4deg) translateZ(0);
+}
+
+.galleryAnimal,
+.galleryFloatAnimal {
+  --animal-w: clamp(220px, 18vw, 360px);
+  --animal-h: clamp(260px, 20vw, 420px);
+  display: block;
+  width: var(--animal-w);
+  height: var(--animal-h);
+  cursor: pointer;
+
+  .animal {
+    background-image: url("/scene/webp/tex/animal.webp");
+  }
+}
+
+.galleryAnimal {
+  left: 50%;
+  top: 35%;
+  z-index: 12;
+  transform: translate(-50%, -50%) rotate(-9deg);
+}
+
+.galleryFrame1 .galleryAnimal {
+  top: 22%;
+  rotate: -12deg;
+}
+
+.galleryFrame2 .galleryAnimal {
+  top: 18%;
+  rotate: -22deg;
+}
+
+.galleryFrame3 .galleryAnimal {
+  top: 20%;
+  rotate: 14deg;
+}
+
+.galleryAnimal,
+.galleryFloatAnimal {
+  &:hover {
+    z-index: 16;
+  }
+}
+
+.galleryFloatAnimal {
+  z-index: 14;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.32));
+  animation: galleryAnimalFloat 4.5s ease-in-out infinite;
+}
+
+.galleryFloatOne {
+  left: 10%;
+  top: 18%;
+  rotate: 154deg;
+}
+
+.galleryFloatTwo {
+  left: 22%;
+  top: 14%;
+  rotate: -16deg;
+  animation-delay: -2.5s;
+}
+
+.galleryFloatThree {
+  right: 24%;
+  top: 10%;
+  rotate: 118deg;
+  animation-delay: -4s;
+}
+
+.galleryFloatFour {
+  left: 52%;
+  top: 7%;
+  width: clamp(220px, 18vw, 360px);
+  height: clamp(260px, 20vw, 420px);
+  rotate: -8deg;
+  animation-delay: -1.5s;
+}
+
+.galleryCopy {
+  left: 3%;
+  top: 39%;
+  z-index: 8;
+  width: min(560px, 33vw);
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: $font-display;
+  font-size: clamp(1.15rem, 1.65vw, 2rem);
+  font-weight: 700;
+  line-height: 2.25;
+  letter-spacing: 0.28em;
+  text-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+
+  p {
+    margin: 0 0 0.55rem;
+  }
+}
+
+.bubbleAnimalOne {
+  left: 34%;
+  top: 4%;
+}
+
+.bubbleAnimalTwo {
+  left: 61%;
+  top: 28%;
+  animation-delay: -2s;
+}
+
+.bubbleAnimalThree {
+  right: 10%;
+  top: 29%;
+  animation-delay: -3.5s;
+}
+
+.bubbleAnimalFour {
+  left: 53%;
+  bottom: -1%;
+  animation-delay: -1.2s;
+}
+
+.bubbleAnimalFive {
+  left: 7%;
+  bottom: 20%;
+  animation-delay: -4.6s;
+}
+
+.bubbleAnimalSix {
+  right: 3%;
+  bottom: 12%;
+  animation-delay: -6.4s;
+}
+
+.bubbleAnimalSeven {
+  right: 26%;
+  top: 8%;
+  animation-delay: -5.5s;
+}
+
+.bubbleAnimalEight {
+  left: 22%;
+  top: 42%;
+  animation-delay: -7.2s;
+}
+
+.bubbleAnimalNine {
+  left: 46%;
+  top: 14%;
+  animation-delay: -8.1s;
+}
+
+.spaceHuman {
+  right: 1%;
+  bottom: 2%;
+  z-index: 4;
+  width: min(610px, 35vw);
+  height: auto;
+  clip-path: inset(0 20% 7% 0);
+  transform: translate(4%, 0) rotate(-90deg);
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.22));
+  transform-origin: 50% 39%;
+  animation: spaceHumanWalk 18s ease-in-out infinite;
+}
+
+.spaceCopy {
+  left: 50%;
+  bottom: 8%;
+  z-index: 5;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.96);
+  font-family: $font-display;
+  font-size: clamp(1.18rem, 1.9vw, 2.08rem);
+  font-weight: 900;
+  line-height: 1.72;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-shadow:
+    0 3px 0 rgba(255, 255, 255, 0.08),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+
+  p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2em;
+  }
+
+  .char {
+    display: inline-block;
+    animation: waveChar 2.8s ease-in-out infinite;
+    animation-delay: calc(0.035s * var(--char-index, 0));
+    transform-origin: bottom center;
+    will-change: transform;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #b7c2ff;
+      animation: none;
+      transform: scale(1.15) translateY(-4px);
+    }
+  }
+}
+
+.networkCrowd {
+  position: absolute;
+  inset: -18% -10%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.96;
+  animation: crowdDrift 19s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.crowdHuman {
+  position: absolute;
+  display: block;
+  width: clamp(260px, 22vw, 540px);
+  height: auto;
+  opacity: 0.94;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.18));
+}
+
+.crowdAnimals {
+  position: absolute;
+  left: -6%;
+  top: -8%;
+  z-index: 2;
+  display: block;
+  width: 118%;
+  height: 124%;
+  object-fit: cover;
+  opacity: 0.92;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.16));
+  animation: animalsRightToLeft 16s linear infinite alternate;
+}
+
+.crowd1 {
+  left: -6%;
+  top: 1%;
+  rotate: -8deg;
+}
+
+.crowd2 {
+  left: 9%;
+  top: -8%;
+  rotate: 7deg;
+}
+
+.crowd3 {
+  left: 24%;
+  top: -2%;
+  rotate: -4deg;
+}
+
+.crowd4 {
+  left: 39%;
+  top: -11%;
+  rotate: 5deg;
+}
+
+.crowd5 {
+  left: 55%;
+  top: -4%;
+  rotate: -5deg;
+}
+
+.crowd6 {
+  left: 71%;
+  top: -8%;
+  rotate: 8deg;
+}
+
+.crowd7 {
+  left: 86%;
+  top: 1%;
+  rotate: -8deg;
+}
+
+.crowd8 {
+  left: -9%;
+  top: 34%;
+  rotate: 5deg;
+}
+
+.crowd9 {
+  left: 8%;
+  top: 30%;
+  rotate: -6deg;
+}
+
+.crowd10 {
+  left: 24%;
+  top: 38%;
+  rotate: 4deg;
+}
+
+.crowd11 {
+  left: 42%;
+  top: 31%;
+  rotate: -4deg;
+}
+
+.crowd12 {
+  left: 58%;
+  top: 36%;
+  rotate: 7deg;
+}
+
+.crowd13 {
+  left: 76%;
+  top: 32%;
+  rotate: -5deg;
+}
+
+.crowd14 {
+  left: 3%;
+  top: 67%;
+  rotate: -4deg;
+}
+
+.crowd15 {
+  left: 35%;
+  top: 69%;
+  rotate: 6deg;
+}
+
+.crowd16 {
+  left: 68%;
+  top: 68%;
+  rotate: -6deg;
+}
+
+.animalStream,
+.walkGroup,
+.human,
+.texture,
+.noise {
+  position: absolute;
+  user-select: none;
+}
+
+.animalStream {
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  overflow: hidden;
+  animation: animalsRightToLeft 20s linear infinite;
+  will-change: transform;
+}
+
+.animalWrap {
+  --animal-w: 210px;
+  --animal-h: 262px;
+  position: absolute;
+  display: block;
+  width: var(--animal-w);
+  height: var(--animal-h);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: verticalLoop 11s ease-in-out infinite;
+  transition: filter 0.52s $ease-out-expo;
+  will-change: transform, filter;
+
+  &:hover {
+    z-index: 9;
+  }
+}
+
+.animal {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url("/scene/webp/tex/animal-no_shadow.webp");
+  background-repeat: no-repeat;
+  background-size: calc(var(--animal-w) * 5) calc(var(--animal-h) * 4);
+  filter: drop-shadow(0 14px 18px rgba(31, 34, 70, 0.1));
+  transform-origin: 50% 50%;
+  transition: transform 0.62s $ease-out-expo, filter 0.62s $ease-out-expo;
+  will-change: transform, filter;
+}
+
+.animalPulse {
+  z-index: 20;
+
+  .animal,
+  .animalB {
+    animation: animalHoverPulse 0.55s ease-in-out 1 both;
+  }
+}
+
+.bubbleAnimal.animalPulse .animal {
+  animation: animalBubbleHoverPulse 0.55s ease-in-out 1 both;
+}
+
+// Sprite for animals.webp — a 5x4 grid of upright animals (gather scene).
+.animalB {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url("/scene/webp/tex/animals.webp");
+  background-repeat: no-repeat;
+  background-size: calc(var(--animal-w) * 5) calc(var(--animal-h) * 4);
+  filter: drop-shadow(0 12px 16px rgba(31, 34, 70, 0.12));
+  transform-origin: 50% 50%;
+  transition: transform 0.55s $ease-out-expo, filter 0.55s $ease-out-expo;
+  will-change: transform, filter;
+}
+
+@for $i from 0 through 19 {
+  .animalB#{$i + 1} .animalB {
+    background-position:
+      calc(var(--animal-w) * #{0 - ($i % 5)})
+      calc(var(--animal-h) * #{0 - floor(calc($i / 5))});
+  }
+}
+
+.animal1 .animal {
+  background-position: 0 0;
+}
+
+.animal2 .animal {
+  background-position: calc(var(--animal-w) * -1) 0;
+}
+
+.animal3 .animal {
+  background-position: calc(var(--animal-w) * -2) 0;
+}
+
+.animal4 .animal {
+  background-position: calc(var(--animal-w) * -3) 0;
+}
+
+.animal5 .animal {
+  background-position: calc(var(--animal-w) * -4) 0;
+}
+
+.animal6 .animal {
+  background-position: 0 calc(var(--animal-h) * -1);
+}
+
+.animal7 .animal {
+  background-position: calc(var(--animal-w) * -1) calc(var(--animal-h) * -1);
+}
+
+.animal8 .animal {
+  background-position: calc(var(--animal-w) * -2) calc(var(--animal-h) * -1);
+}
+
+.animal9 .animal {
+  background-position: calc(var(--animal-w) * -3) calc(var(--animal-h) * -1);
+}
+
+.animal10 .animal {
+  background-position: calc(var(--animal-w) * -4) calc(var(--animal-h) * -1);
+}
+
+.animal11 .animal {
+  background-position: 0 calc(var(--animal-h) * -2);
+}
+
+.animal12 .animal {
+  background-position: calc(var(--animal-w) * -1) calc(var(--animal-h) * -2);
+}
+
+.animal13 .animal {
+  background-position: calc(var(--animal-w) * -2) calc(var(--animal-h) * -2);
+}
+
+.animal14 .animal {
+  background-position: calc(var(--animal-w) * -3) calc(var(--animal-h) * -2);
+}
+
+.animal15 .animal {
+  background-position: calc(var(--animal-w) * -4) calc(var(--animal-h) * -2);
+}
+
+// Reusable pastel-blob sprite. bubbles.webp is a 2048x2048 sheet holding five
+// distinct blobs; each .bubble1–.bubble5 crops exactly one of them the same way
+// .animal1–.animal15 crop the animal sheet. Give an element `.bubble .bubbleN`
+// and a `width` — its height follows from the crop's own aspect-ratio.
+.bubble {
+  display: block;
+  background-image: url("/scene/webp/tex/bubbles.webp");
+  background-repeat: no-repeat;
+}
+
+.bubble1 {
+  aspect-ratio: 358 / 1024;
+  background-size: 572.07% 200%;
+  background-position: 9.59% 0%;
+}
+
+.bubble2 {
+  aspect-ratio: 640 / 1024;
+  background-size: 320% 200%;
+  background-position: 50% 0%;
+}
+
+.bubble3 {
+  aspect-ratio: 683 / 567;
+  background-size: 299.85% 361.2%;
+  background-position: 100% 15.39%;
+}
+
+.bubble4 {
+  aspect-ratio: 684 / 892;
+  background-size: 299.42% 229.6%;
+  background-position: 50% 94.29%;
+}
+
+.bubble5 {
+  aspect-ratio: 683 / 676;
+  background-size: 299.85% 302.96%;
+  background-position: 0% 87.32%;
+}
+
+.lane1 {
+  left: 4%;
+  top: 18%;
+  rotate: -82deg;
+  animation-duration: 12s;
+}
+
+.lane2 {
+  left: 18%;
+  top: 69%;
+  rotate: 18deg;
+  animation-delay: -2.4s;
+}
+
+.lane3 {
+  left: 32%;
+  top: 12%;
+  rotate: 58deg;
+  animation-delay: -5s;
+}
+
+.lane4 {
+  left: 43%;
+  top: 72%;
+  rotate: -24deg;
+  animation-duration: 13s;
+  animation-delay: -1.8s;
+}
+
+.lane5 {
+  left: 55%;
+  top: 18%;
+  rotate: 92deg;
+  animation-delay: -6.2s;
+}
+
+.lane6 {
+  left: 67%;
+  top: 58%;
+  rotate: -68deg;
+  animation-duration: 14s;
+  animation-delay: -3.8s;
+}
+
+.lane7 {
+  left: 78%;
+  top: 9%;
+  rotate: 24deg;
+  animation-delay: -7.5s;
+}
+
+.lane8 {
+  left: 88%;
+  top: 68%;
+  rotate: -114deg;
+  animation-duration: 12.8s;
+  animation-delay: -4.4s;
+}
+
+.lane9 {
+  left: -4%;
+  top: 72%;
+  rotate: 42deg;
+  animation-delay: -8.7s;
+}
+
+.lane10 {
+  left: 94%;
+  top: 31%;
+  rotate: 130deg;
+  animation-duration: 13.5s;
+  animation-delay: -1.1s;
+}
+
+.lane11 {
+  left: 24%;
+  top: 40%;
+  rotate: -18deg;
+  animation-delay: -5.7s;
+}
+
+.lane12 {
+  left: 70%;
+  top: 36%;
+  rotate: 78deg;
+  animation-duration: 12.5s;
+  animation-delay: -9.1s;
+}
+
+.lane13 {
+  left: 12%;
+  top: 48%;
+  rotate: -36deg;
+  animation-duration: 13.8s;
+  animation-delay: -6.8s;
+}
+
+.lane14 {
+  left: 52%;
+  top: 5%;
+  rotate: 112deg;
+  animation-duration: 12.2s;
+  animation-delay: -3.4s;
+}
+
+.lane15 {
+  left: 61%;
+  top: 82%;
+  rotate: -92deg;
+  animation-duration: 14.4s;
+  animation-delay: -10.2s;
+}
+
+.human,
+.texture,
+.noise {
+  pointer-events: none;
+}
+
+.human {
+  position: relative;
+  z-index: 4;
+  width: clamp(430px, 34vw, 700px);
+  aspect-ratio: 1 / 0.80;
+  overflow: hidden;
+  opacity: 1;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 18px 22px rgba(31, 34, 70, 0.12));
+
+  img {
+    position: absolute;
+    left: 0;
+    top: -1%;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.texture {
+  z-index: 2;
+  inset: auto auto -18% -8%;
+  width: min(900px, 62vw);
+  max-width: none;
+  height: auto;
+  opacity: 0.45;
+}
+
+// Shared leftward-scrolling bubble field. A 106vw tile is repeated across 330vw
+// and drifts left on the same loop as the animal stream. Each scene layers its
+// own opacity on top via the modifier classes below.
+.bubbleField {
+  position: absolute;
+  left: -6vw;
+  top: -10%;
+  width: 330vw;
+  height: 120%;
+  z-index: 1;
+  pointer-events: none;
+  animation: projectLoopLeft 16s linear infinite;
+  will-change: transform;
+}
+
+// A single crop from bubbles.webp (.bubble .bubbleN). left/top/width come from
+// inline styles; height follows from the sprite's own aspect-ratio.
+.fieldBubble {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.projectBubbles {
+  opacity: 0.76;
+}
+
+// Brand scene: blobs rise bottom-to-top instead of scrolling left.
+.brandBubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.brandRiseBubble {
+  position: absolute;
+  bottom: -24vh;
+  max-width: none;
+  animation-name: brandBubbleRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.project .animalStream {
+  z-index: 3;
+  inset: -8% auto auto 0;
+  width: 230vw;
+  height: 116%;
+  opacity: 1;
+  overflow: visible;
+  animation: projectLoopLeft 12s linear infinite;
+}
+
+.animals .walkGroup {
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: min(900px, 46vw);
+  justify-content: center;
+  animation: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: auto;
+}
+
+.animals .human {
+  display: none;
+}
+
+.animals .copy {
+  width: min(900px, 46vw);
+  pointer-events: none;
+}
+
+.animalCopy {
+  color: #374a91;
+  font-family: $font-display;
+  font-size: min(2vw, 20px);
+  font-weight: 900;
+  line-height: 3.5em;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-shadow:
+    -1px -1px 0 #ffffff,
+    -1px 0 0 #ffffff,
+    -1px 1px 0 #ffffff,
+    0 -1px 0 #ffffff,
+    0 1px 0 #ffffff,
+    1px -1px 0 #ffffff,
+    1px 0 0 #ffffff,
+    1px 1px 0 #ffffff;
+
+  p {
+    margin: 0;
+  }
+
+  .char {
+    font-weight: 900;
+  }
+}
+
+.animals .texture {
+  display: none;
+}
+
+.animals .animalStream {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  opacity: 1;
+  transform-origin: 50% 50%;
+  translate: -50% -50%;
+  animation: none;
+
+}
+
+// All rings share one counterclockwise speed so they rotate together as a single
+// pattern along their circle paths (relative positions stay locked).
+.orbitRing {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  animation: animalOrbitCounterclockwise 50s linear infinite;
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.outerOrbit {
+  --ring-size: 116vw;
+}
+
+.middleOrbit {
+  --ring-size: 86vw;
+}
+
+// Inner ring pulled in so the animals hug the copy while still clearing the
+// middle ring with a little more gap.
+.innerOrbit {
+  --ring-size: 56vw;
+}
+
+// Large animals that fill the frame densely like the reference. The sprite art
+// has generous transparent padding, so the three rings still read clearly even
+// though the cell boxes overlap.
+.animals .animalWrap {
+  --animal-w: clamp(300px, 19vw, 420px);
+  --animal-h: clamp(375px, 24vw, 520px);
+  left: 50%;
+  top: 50%;
+  margin: calc(var(--animal-h) / -2) 0 0 calc(var(--animal-w) / -2);
+  transform-origin: 50% 50%;
+
+  &:hover {
+    z-index: 10;
+  }
+}
+
+.animals .animal {
+  background-image: url("/scene/webp/tex/animal.webp");
+}
+
+@media (max-width: 1100px) {
+  .animals .walkGroup {
+    z-index: 7;
+    width: min(620px, 62vw);
+  }
+
+  .animals .copy {
+    width: min(620px, 62vw);
+  }
+
+  .animalCopy {
+    font-size: clamp(0.78rem, 1.55vw, 1.05rem);
+    line-height: 3.05;
+    letter-spacing: 0.26em;
+  }
+
+  .animals .animalStream {
+    z-index: 4;
+    top: 52%;
+  }
+
+  // On smaller screens drop to two rings — the middle ring is hidden so the
+  // outer + inner pair keeps a clean gap without crowding the narrower viewport.
+  .outerOrbit {
+    --ring-size: 116vmax;
+  }
+
+  .middleOrbit {
+    display: none;
+  }
+
+  .innerOrbit {
+    --ring-size: 48vmax;
+  }
+
+  .animals .animalWrap {
+    --animal-w: clamp(185px, 22vw, 300px);
+    --animal-h: clamp(231px, 27.5vw, 375px);
+  }
+}
+
+.animals .outerRing {
+  --orbit-radius: 41vw;
+}
+
+.animals .middleRing {
+  --orbit-radius: 30vw;
+}
+
+.animals .innerRing {
+  --orbit-radius: 22vw;
+}
+
+.animals .orbitLane1 {
+  --orbit-angle: 348deg;
+}
+
+.animals .orbitLane2 {
+  --orbit-angle: 6deg;
+}
+
+.animals .orbitLane3 {
+  --orbit-angle: 24deg;
+}
+
+.animals .orbitLane4 {
+  --orbit-angle: 42deg;
+}
+
+.animals .orbitLane5 {
+  --orbit-angle: 60deg;
+}
+
+.animals .orbitLane6 {
+  --orbit-angle: 78deg;
+}
+
+.animals .orbitLane7 {
+  --orbit-angle: 96deg;
+}
+
+.animals .orbitLane8 {
+  --orbit-angle: 114deg;
+}
+
+.animals .orbitLane9 {
+  --orbit-angle: 132deg;
+}
+
+.animals .orbitLane10 {
+  --orbit-angle: 150deg;
+}
+
+.animals .orbitLane11 {
+  --orbit-angle: 168deg;
+}
+
+.animals .orbitLane12 {
+  --orbit-angle: 186deg;
+}
+
+.animals .orbitLane13 {
+  --orbit-angle: 204deg;
+}
+
+.animals .orbitLane14 {
+  --orbit-angle: 222deg;
+}
+
+.animals .orbitLane15 {
+  --orbit-angle: 240deg;
+}
+
+.animals .orbitLane16 {
+  --orbit-angle: 258deg;
+}
+
+.animals .orbitLane17 {
+  --orbit-angle: 276deg;
+}
+
+.animals .orbitLane18 {
+  --orbit-angle: 294deg;
+}
+
+.animals .orbitLane19 {
+  --orbit-angle: 312deg;
+}
+
+.animals .orbitLane20 {
+  --orbit-angle: 330deg;
+}
+
+.animals .orbitLane21 {
+  --orbit-angle: 15deg;
+}
+
+.animals .orbitLane22 {
+  --orbit-angle: 39deg;
+}
+
+.animals .orbitLane23 {
+  --orbit-angle: 63deg;
+}
+
+.animals .orbitLane24 {
+  --orbit-angle: 87deg;
+}
+
+.animals .orbitLane25 {
+  --orbit-angle: 111deg;
+}
+
+.animals .orbitLane26 {
+  --orbit-angle: 135deg;
+}
+
+.animals .orbitLane27 {
+  --orbit-angle: 159deg;
+}
+
+.animals .orbitLane28 {
+  --orbit-angle: 183deg;
+}
+
+.animals .orbitLane29 {
+  --orbit-angle: 207deg;
+}
+
+.animals .orbitLane30 {
+  --orbit-angle: 231deg;
+}
+
+.project .human {
+  position: absolute;
+  left: 31vw;
+  top: 76vh;
+  z-index: 4;
+  width: clamp(620px, 42vw, 820px);
+  transform: translate(-50%, -50%);
+}
+
+.project .walkGroup {
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: none;
+  transform: none;
+  pointer-events: none;
+  will-change: auto;
+}
+
+.project .copy {
+  position: absolute;
+  left: 42vw;
+  top: 48vh;
+  z-index: 9;
+  width: min(860px, 52vw);
+  pointer-events: none;
+  text-align: left;
+}
+
+.project .texture {
+  display: none;
+}
+
+.project .projectCopy {
+  min-width: 0;
+  text-align: left;
+
+  h2,
+  p {
+    margin: 0 0 1.65rem;
+    font-size: clamp(1.05rem, 1.45vw, 1.62rem);
+    line-height: 1.35;
+  }
+}
+
+.project .animalWrap {
+  --animal-w: clamp(300px, 22vw, 480px);
+  --animal-h: clamp(375px, 27.5vw, 600px);
+
+  &:hover {
+    z-index: 12;
+  }
+}
+
+.project .projectLane1 {
+  left: 6vw;
+  top: 9%;
+  rotate: -82deg;
+}
+
+.project .projectLane2 {
+  left: 22vw;
+  top: 62%;
+  rotate: 18deg;
+}
+
+.project .projectLane3 {
+  left: 39vw;
+  top: 4%;
+  rotate: 58deg;
+}
+
+.project .projectLane4 {
+  left: 56vw;
+  top: 70%;
+  rotate: -24deg;
+}
+
+.project .projectLane5 {
+  left: 72vw;
+  top: 17%;
+  rotate: 92deg;
+}
+
+.project .projectLane6 {
+  left: 88vw;
+  top: 58%;
+  rotate: -68deg;
+}
+
+.project .projectLane7 {
+  left: 104vw;
+  top: 1%;
+  rotate: 24deg;
+}
+
+.project .projectLane8 {
+  left: 120vw;
+  top: 68%;
+  rotate: -114deg;
+}
+
+.project .projectLane9 {
+  left: 136vw;
+  top: 26%;
+  rotate: 42deg;
+}
+
+.project .projectLane10 {
+  left: 152vw;
+  top: 82%;
+  rotate: 130deg;
+}
+
+.project .projectLane11 {
+  left: 168vw;
+  top: 36%;
+  rotate: -18deg;
+}
+
+.project .projectLane12 {
+  left: 184vw;
+  top: 78%;
+  rotate: -92deg;
+}
+
+.project .projectLane13 {
+  left: 200vw;
+  top: 13%;
+  rotate: 64deg;
+}
+
+.project .projectLane14 {
+  left: 216vw;
+  top: 50%;
+  rotate: -38deg;
+}
+
+.project .projectLane15 {
+  left: 228vw;
+  top: 88%;
+  rotate: 88deg;
+}
+
+.project .projectLane16 {
+  left: 112vw;
+  top: 9%;
+  rotate: -82deg;
+}
+
+.project .projectLane17 {
+  left: 128vw;
+  top: 62%;
+  rotate: 18deg;
+}
+
+.project .projectLane18 {
+  left: 145vw;
+  top: 4%;
+  rotate: 58deg;
+}
+
+.project .projectLane19 {
+  left: 162vw;
+  top: 70%;
+  rotate: -24deg;
+}
+
+.project .projectLane20 {
+  left: 178vw;
+  top: 17%;
+  rotate: 92deg;
+}
+
+.project .projectLane21 {
+  left: 194vw;
+  top: 58%;
+  rotate: -68deg;
+}
+
+.project .projectLane22 {
+  left: 210vw;
+  top: 1%;
+  rotate: 24deg;
+}
+
+.project .projectLane23 {
+  left: 226vw;
+  top: 68%;
+  rotate: -114deg;
+}
+
+.project .projectLane24 {
+  left: 242vw;
+  top: 26%;
+  rotate: 42deg;
+}
+
+.project .projectLane25 {
+  left: 258vw;
+  top: 82%;
+  rotate: 130deg;
+}
+
+.project .projectLane26 {
+  left: 274vw;
+  top: 36%;
+  rotate: -18deg;
+}
+
+.project .projectLane27 {
+  left: 290vw;
+  top: 78%;
+  rotate: -92deg;
+}
+
+.project .projectLane28 {
+  left: 306vw;
+  top: 13%;
+  rotate: 64deg;
+}
+
+.project .projectLane29 {
+  left: 322vw;
+  top: 50%;
+  rotate: -38deg;
+}
+
+.project .projectLane30 {
+  left: 334vw;
+  top: 88%;
+  rotate: 88deg;
+}
+
+.brand .animalStream,
+.brand .texture {
+  display: none;
+}
+
+.gallery .animalStream,
+.gallery .texture {
+  display: none;
+}
+
+.network .animalStream {
+  z-index: 3;
+  display: none;
+}
+
+.network .human {
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.24));
+}
+
+.network .texture {
+  display: none;
+}
+
+.noise {
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.08;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 18px -24px;
+  }
+}
+
+@keyframes walkGroupMove {
+  0% {
+    transform: translate3d(-32vw, -50%, 0);
+  }
+  25% {
+    transform: translate3d(-4vw, calc(-50% - 8px), 0);
+  }
+  50% {
+    transform: translate3d(19vw, calc(-50% + 4px), 0);
+  }
+  75% {
+    transform: translate3d(42vw, calc(-50% - 6px), 0);
+  }
+  100% {
+    transform: translate3d(68vw, -50%, 0);
+  }
+}
+
+@keyframes animalsRightToLeft {
+  0% {
+    transform: translate3d(8vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-8vw, 0, 0);
+  }
+}
+
+@keyframes blobLeftward {
+  0% {
+    transform: translate3d(8vw, 0, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-8vw, 0, 0) scale(1.05);
+  }
+}
+
+@keyframes projectLoopLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-106vw, 0, 0);
+  }
+}
+
+@keyframes crowdDrift {
+  0% {
+    transform: translate3d(0, -2%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-3%, 2%, 0) scale(1.04);
+  }
+}
+
+// Glass animals drift along a diagonal ~10deg off vertical: down-left on the
+// way out (top-right -> bottom-left), then ease back up-right. tan(10deg) ~= 0.176
+// so the horizontal travel is ~1/5.7 of the vertical travel.
+@keyframes bubbleFloat {
+  0% {
+    translate: -10px -42vh;
+  }
+  100% {
+    translate: 10px 118vh;
+  }
+}
+
+@keyframes planetSpinCounter {
+  0% {
+    rotate: 0deg;
+  }
+  100% {
+    rotate: -360deg;
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.82) rotate(0deg);
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(12deg);
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.78));
+  }
+}
+
+// Slow-motion walking bob for the drifting astronaut. Each half-cycle is one
+// languid "step": a gentle rise + sway one way, then the other.
+@keyframes spaceHumanWalk {
+  0%,
+  100% {
+    transform: translate(4%, 0) rotate(-90deg);
+  }
+  25% {
+    transform: translate(2%, -7px) rotate(-92deg);
+  }
+  50% {
+    transform: translate(4%, 0) rotate(-90deg);
+  }
+  75% {
+    transform: translate(6%, -7px) rotate(-88deg);
+  }
+}
+
+@keyframes galleryRoomPan {
+  0% {
+    transform: translate3d(0, 0, -240px) rotateY(-24deg) rotateX(1.5deg) scale(1.06);
+  }
+  35% {
+    transform: translate3d(0, 0, -160px) rotateY(-12deg) rotateX(1.2deg) scale(1.08);
+  }
+  50% {
+    transform: translate3d(0, 0, -110px) rotateY(0deg) rotateX(1deg) scale(1.1);
+  }
+  65% {
+    transform: translate3d(0, 0, -160px) rotateY(12deg) rotateX(1.2deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, -240px) rotateY(24deg) rotateX(1.5deg) scale(1.06);
+  }
+}
+
+@keyframes galleryAnimalFloat {
+  0%,
+  100% {
+    translate: 0 -12px;
+  }
+  50% {
+    translate: 0 16px;
+  }
+}
+
+@keyframes brandBubbleRise {
+  0% {
+    transform: translateY(0) scale(0.92);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-135vh) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes brandHumanWalk {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  25% {
+    transform: translate(calc(-50% - 8px), calc(-50% - 8px)) rotate(-92deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  75% {
+    transform: translate(calc(-50% + 8px), calc(-50% - 8px)) rotate(-88deg);
+  }
+}
+
+@keyframes verticalLoop {
+  0%,
+  100% {
+    transform: translate3d(0, -34px, 0);
+  }
+  50% {
+    transform: translate3d(0, 34px, 0);
+  }
+}
+
+@keyframes animalOrbitCounterclockwise {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes animalSoftFloat {
+  0%,
+  100% {
+    translate: 0 -12px;
+  }
+  50% {
+    translate: 0 12px;
+  }
+}
+
+// Smooth one-shot: grow to a larger size, hold briefly, then ease back to the
+// original — only the hovered animal, ~1s total.
+@keyframes animalHoverPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.3);
+  }
+  55% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Same curve for the helmet-bubble animals, preserving their centered offset and
+// base 1.12 scale so there is no jump at the start or end.
+@keyframes animalBubbleHoverPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@include mobile {
+  .logo {
+    width: 340px;
+  }
+
+  .walkGroup {
+    top: 84%;
+    gap: 1.8rem;
+  }
+
+  .copy {
+    width: 58vw;
+
+    h2 {
+      margin-bottom: 1.4rem;
+    }
+
+    p {
+      line-height: 2.05;
+    }
+  }
+
+  .animalWrap {
+    --animal-w: 150px;
+    --animal-h: 188px;
+  }
+
+  .animal {
+    object-fit: contain;
+  }
+
+  .human {
+    width: 390px;
+  }
+
+  .projectCopy {
+    min-width: 62vw;
+
+    h2 {
+      font-size: 1.35rem;
+    }
+
+    p {
+      margin-top: 1.4rem;
+      font-size: 1.08rem;
+    }
+  }
+
+  .project .walkGroup {
+    width: 108vw;
+  }
+
+  .project .human {
+    left: 34vw;
+    top: 77vh;
+    width: 380px;
+  }
+
+  .project .copy {
+    left: 42vw;
+    top: 47vh;
+    width: 53vw;
+  }
+
+  .project .projectCopy {
+    h2,
+    p {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+  }
+
+  .animals .walkGroup {
+    left: 50%;
+    top: 50%;
+    width: 76vw;
+    gap: 0.75rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .animals .copy {
+    width: 76vw;
+  }
+
+  .animals .animalWrap {
+    --orbit-radius: min(52vw, 330px);
+  }
+
+  .spaceHuman {
+    right: -22%;
+    bottom: 8%;
+    width: 74vw;
+  }
+
+  .spaceCopy {
+    bottom: 8%;
+    width: 90vw;
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+  }
+
+  .networkCrowd {
+    inset: -12% -34%;
+  }
+
+  .crowdHuman {
+    width: 300px;
+  }
+
+  .galleryRoom {
+    inset: -2% -45% -10%;
+  }
+
+  .galleryFrame {
+    width: 220px;
+  }
+
+  .galleryFrame1 {
+    left: 26%;
+    top: 30%;
+  }
+
+  .galleryFrame2 {
+    left: 51%;
+    top: 32%;
+  }
+
+  .galleryFrame3 {
+    left: 72%;
+    top: 35%;
+  }
+
+  .galleryCopy {
+    left: 8%;
+    top: 54%;
+    width: 74vw;
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+    line-height: 1.9;
+  }
+
+  .galleryHuman {
+    right: -24%;
+    bottom: -12%;
+    width: 78vw;
+  }
+}
+
+@include reduced-motion {
+  .animalStream,
+  .walkGroup {
+    animation: none;
+  }
+
+  .human {
+    animation: none;
+  }
+}
+@keyframes waveChar {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(-8px) rotate(2deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(4px) rotate(-1.5deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-4px) rotate(1deg);
+    opacity: 0.98;
+  }
+}
+
+.animalCopy {
+  color: #374a91;
+  font-family: $font-display;
+  font-size: min(2vw, 20px);
+  font-weight: 700;
+  line-height: 3.5em;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-shadow:
+    -1px -1px 0 #ffffff,
+    -1px 0 0 #ffffff,
+    -1px 1px 0 #ffffff,
+    0 -1px 0 #ffffff,
+    0 1px 0 #ffffff,
+    1px -1px 0 #ffffff,
+    1px 0 0 #ffffff,
+    1px 1px 0 #ffffff;
+
+  p {
+    margin: 0;
+    line-height: 3.0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.08em;
+  }
+
+  .char {
+    display: inline-block;
+    animation: waveChar 2.8s ease-in-out infinite;
+    animation-delay: calc(0.035s * var(--char-index, 0));
+    transform-origin: bottom center;
+    will-change: transform;
+    transition: color 0.3s ease;
+    letter-spacing: 0.08em;
+    margin: 0 0.02em;
+    
+    &:hover {
+      color: #2b3f98;
+      animation: none;
+      transform: scale(1.15) translateY(-4px);
+    }
+  }
+}
+
+// Mobile 
+@include mobile {
+  .animalCopy {
+    font-size: 14px;
+    line-height: 2.8;
+    letter-spacing: 0.3em;
+
+    p {
+      line-height: 2.5;
+      gap: 0.2em;
+    }
+
+    .char {
+      letter-spacing: 0.1em;
+      margin: 0 0.03em;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .animals .walkGroup,
+  .animals .copy {
+    width: min(620px, 62vw);
+  }
+
+  .animalCopy {
+    font-size: clamp(0.78rem, 1.55vw, 1.05rem);
+    line-height: 3.05;
+    letter-spacing: 0.26em;
+  }
+
+  .animalCopy p {
+    line-height: 2.75;
+    gap: 0.18em;
+  }
+
+  .outerOrbit {
+    --ring-size: 116vmax;
+  }
+
+  .middleOrbit {
+    display: none;
+  }
+
+  .innerOrbit {
+    --ring-size: 48vmax;
+  }
+
+  .animals .animalWrap {
+    --animal-w: clamp(185px, 22vw, 300px);
+    --animal-h: clamp(231px, 27.5vw, 375px);
+  }
+}
+
+@include reduced-motion {
+  .animalCopy .char,
+  .spaceCopy .char {
+    animation: none;
+    transform: none;
+  }
+}

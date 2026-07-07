@@ -1,0 +1,92 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-nav;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem $gutter;
+  @include glass(0.6);
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: $color-ink;
+}
+
+.brandMark {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $color-primary, $color-purple);
+  box-shadow: 0 0 16px rgba(255, 126, 176, 0.5);
+}
+
+.brandAccent {
+  color: $color-primary;
+}
+
+.links {
+  display: flex;
+  gap: 0.5rem;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.link {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $color-ink-soft;
+  border-radius: $radius-pill;
+  transition: color 0.25s $ease-out-expo;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.35rem;
+    height: 2px;
+    background: $color-primary;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s $ease-out-expo;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $color-ink;
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-purple;
+    outline-offset: 2px;
+  }
+}
+
+.cta {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.9rem;
+}

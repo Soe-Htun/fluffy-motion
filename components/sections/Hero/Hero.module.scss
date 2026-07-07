@@ -1,0 +1,26 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f4efe4;
+}
+
+.reveal {
+  will-change: transform, opacity;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  background: #f4efe4;
+  will-change: transform, opacity;
+}

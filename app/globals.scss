@@ -1,0 +1,4 @@
+// Global stylesheet entry — pulls the reset and base element styles.
+// Design tokens live in styles/_variables.scss and are consumed per-module.
+@use "reset";
+@use "base";

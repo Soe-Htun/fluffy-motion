@@ -1,0 +1,89 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2rem;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  overflow: hidden;
+  // Only cheap, GPU-friendly properties are animated.
+  transition: transform 0.35s $ease-out-expo, box-shadow 0.35s $ease-out-expo;
+  will-change: transform;
+
+  .label {
+    position: relative;
+    z-index: 1;
+  }
+
+  // Sheen that sweeps across on hover — animated via transform only.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%);
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 80%
+    );
+    transition: transform 0.6s $ease-out-expo;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    &::after {
+      transform: translateX(120%);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-purple;
+    outline-offset: 3px;
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+}
+
+.primary {
+  color: $color-card;
+  background: $color-ink;
+  box-shadow: 0 10px 30px rgba(43, 45, 143, 0.28);
+
+  &:hover,
+  &:focus-visible {
+    background: $color-primary;
+    box-shadow: 0 16px 40px rgba(255, 126, 176, 0.4);
+  }
+}
+
+.ghost {
+  color: $color-ink;
+  background: transparent;
+  border: 2px solid rgba(43, 45, 143, 0.2);
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(43, 45, 143, 0.06);
+    border-color: $color-ink;
+  }
+}
+
+@include reduced-motion {
+  .button,
+  .button::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,28 @@
+@use "variables" as *;
+
+/* ------------------------------------------------------------------ */
+/* Base element styling                                                */
+/* ------------------------------------------------------------------ */
+body {
+  min-height: 100svh;
+  font-family: $font-body;
+  color: $color-ink;
+  background: $color-bg;
+  overflow-x: hidden;
+}
+
+/* Lock scrolling while the preloader is active. */
+body[data-loading="true"] {
+  overflow: hidden;
+  height: 100svh;
+}
+
+body[data-slide-mode="true"] {
+  overflow: hidden;
+  height: 100svh;
+}
+
+::selection {
+  background: $color-primary;
+  color: $color-card;
+}

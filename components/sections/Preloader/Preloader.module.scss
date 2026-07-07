@@ -1,0 +1,41 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-preloader;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+// Curtain panels sit behind the content and wipe away on exit.
+.panels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.panel {
+  flex: 1;
+  background: #ffffff;
+  will-change: transform;
+}
+
+.center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  will-change: transform, opacity;
+}
+
+// The looping character + "LOADING" text (public/loading.webp).
+.art {
+  width: auto;
+  height: clamp(180px, 38vh, 300px);
+  object-fit: contain;
+}
