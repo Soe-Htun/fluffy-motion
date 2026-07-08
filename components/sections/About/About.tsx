@@ -31,7 +31,6 @@ const GATHER_ARC = [
   { cell: 2, left: 37, top: 30, rotate: 58 }, // black + collar
   { cell: 5, left: 59, top: 28, rotate: 18 }, // cow-spotted
   { cell: 3, left: 45, top: 36, rotate: -38 }, // white + collar
-  { cell: 14, left: 69, top: 24, rotate: 44 }, // red panda
 ];
 
 const ANIMALS = Array.from({ length: 15 }, (_, index) => ({
@@ -84,17 +83,14 @@ type RiseBubbleSpec = {
 };
 
 const BRAND_BUBBLES: readonly RiseBubbleSpec[] = [
-  { variant: 1, left: 7, width: 10, duration: 11, delay: -1 },
-  { variant: 5, left: 25, width: 12, duration: 13, delay: -5 },
-  { variant: 4, left: 45, width: 11, duration: 11.5, delay: -8 },
-  { variant: 2, left: 63, width: 13, duration: 12.5, delay: -3 },
-  { variant: 5, left: 80, width: 10, duration: 10.5, delay: -6.5 },
-  { variant: 3, left: 92, width: 12, duration: 12, delay: -9.5 },
+  { variant: 1, left: 7, width: 10, duration: 3, delay: -1 },
+  { variant: 5, left: 25, width: 12, duration: 5, delay: -5 },
+  { variant: 4, left: 45, width: 11, duration: 5.5, delay: -8 },
+  { variant: 2, left: 63, width: 13, duration: 4, delay: -3 },
+  { variant: 5, left: 80, width: 10, duration: 6.8, delay: -6.5 },
+  { variant: 3, left: 92, width: 12, duration: 3.6, delay: -9.5 },
 ];
 // Round orbit coordinates to 3 decimals so SSR and client agree. Math.cos/sin
-// aren't guaranteed bit-identical across JS engines (Node vs browser V8 can
-// differ in the last ULP), which otherwise causes a React hydration mismatch on
-// these inline left/top styles.
 const orbitPercent = (deg: number, fn: (radians: number) => number) =>
   Math.round((50 + fn((deg * Math.PI) / 180) * 50) * 1000) / 1000;
 

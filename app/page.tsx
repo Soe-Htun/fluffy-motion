@@ -6,7 +6,7 @@ import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import styles from "./page.module.scss";
 
-const STORY_SLIDES = 7;
+const STORY_SLIDES = 6;
 
 const SOCIALS = [
   { src: "/logo/discord.svg", label: "Discord" },
@@ -20,12 +20,10 @@ export default function Home() {
   const [loaded, setLoaded] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [previousSlide, setPreviousSlide] = useState(0);
-  // White veil: opaque on first paint (fades out once loaded → fade-in-from-white)
-  // and briefly flashed on each slide change so transitions pass through white.
+  // White veil: opaque on first paint and fades out once the app is ready.
   const [veil, setVeil] = useState(true);
   const skipFirstVeil = useRef(true);
 
-  // The reference uses wheel-driven slide transitions, not native document scroll.
   useEffect(() => {
     document.body.dataset.loading = loaded ? "false" : "true";
     document.body.dataset.slideMode = loaded ? "true" : "false";
@@ -38,9 +36,7 @@ export default function Home() {
     if (loaded) setVeil(false);
   }, [loaded]);
 
-  // On every slide change, flash the veil to white then fade it back out so the
-  // transition passes through white. Skip the very first run (that's the load
-  // fade-in, handled above).
+  // Flash white between slides for the same transition feel as before.
   useEffect(() => {
     if (!loaded) return;
     if (skipFirstVeil.current) {
@@ -122,9 +118,7 @@ export default function Home() {
       {!loaded && <Preloader onComplete={handleLoaded} />}
       {loaded && (
         <header
-          className={`${styles.header} ${
-            activeSlide === 1 || activeSlide === 2 ? styles.headerLight : ""
-          }`}
+          className={`${styles.header} ${activeSlide === 4 ? styles.headerLight : ""}`}
           aria-hidden="true"
         >
           <img
@@ -179,21 +173,18 @@ export default function Home() {
           <About active={loaded && activeSlide === 0} variant="animals" />
         </section>
         <section className={slideClass(1)} aria-hidden={activeSlide !== 1}>
-          <About active={loaded && activeSlide === 1} variant="network" />
+          <About active={loaded && activeSlide === 1} variant="gather" />
         </section>
         <section className={slideClass(2)} aria-hidden={activeSlide !== 2}>
-          <About active={loaded && activeSlide === 2} variant="gallery" />
+          <About active={loaded && activeSlide === 2} variant="project" />
         </section>
         <section className={slideClass(3)} aria-hidden={activeSlide !== 3}>
-          <About active={loaded && activeSlide === 3} variant="gather" />
+          <About active={loaded && activeSlide === 3} variant="brand" />
         </section>
         <section className={slideClass(4)} aria-hidden={activeSlide !== 4}>
-          <About active={loaded && activeSlide === 4} variant="project" />
+          <About active={loaded && activeSlide === 4} variant="network" />
         </section>
         <section className={slideClass(5)} aria-hidden={activeSlide !== 5}>
-          <About active={loaded && activeSlide === 5} variant="brand" />
-        </section>
-        <section className={slideClass(6)} aria-hidden={activeSlide !== 6}>
           <Hero start={loaded} />
         </section>
       </main>

@@ -21,11 +21,32 @@
     #f4efe4;
 }
 
-// Gather scene: a soft beige "hill" — the lower-left wedge is a warmer sand tone,
-// split by a gentle diagonal, matching the reference.
+// Gather scene: warm yellow corners with a broad white center, split by straight
+// diagonal edges that form a V toward the girl.
 .gather {
-  background:
-    linear-gradient(118deg, #fde3a9 0% 36%, #fbf6ec 36.4% 100%);
+  background: #fffaf0;
+}
+
+.gather::before,
+.gather::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  z-index: 0;
+  width: 66vw;
+  height: 100%;
+  background: #fde09a;
+  pointer-events: none;
+}
+
+.gather::before {
+  left: -10vw;
+  clip-path: polygon(0 0, 100% 42%, 100% 100%, 0 100%);
+}
+
+.gather::after {
+  right: -10vw;
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 100%);
 }
 
 .gather .animalStream,
@@ -65,12 +86,12 @@
 
 .gatherGirl {
   position: absolute;
-  left: 50%;
-  bottom: -104%;
+  left: 53%;
+  bottom: -70%;
   z-index: 5;
-  width: min(760px, 39vw);
+  width: min(650px, 34vw);
   height: auto;
-  margin-left: calc(min(760px, 39vw) / -2);
+  margin-left: calc(min(650px, 34vw) / -2);
   filter: drop-shadow(0 18px 26px rgba(31, 34, 70, 0.14));
 }
 
@@ -167,10 +188,10 @@
 
 .logo {
   position: absolute;
-  left: clamp(1.5rem, 4vw, 4rem);
-  top: clamp(3.5rem, 8vh, 5.4rem);
+  left: clamp(2rem, 5vw, 5rem);
+  top: clamp(4rem, 9vh, 6rem);
   z-index: 6;
-  width: clamp(330px, 30vw, 680px);
+  width: clamp(390px, 34vw, 760px);
   height: auto;
 }
 
@@ -283,7 +304,7 @@
   top: 42%;
   z-index: 5;
   display: block;
-  width: min(1680px, 86vw);
+  width: min(1320px, 72vw);
   height: auto;
   opacity: 1;
   transform: translate(-50%, -50%);
@@ -291,7 +312,7 @@
 
 .brandHuman {
   left: 50%;
-  top: 62%;
+  top: 68%;
   z-index: 6;
   width: min(900px, 58vw);
   height: auto;
@@ -429,6 +450,10 @@
   top: 10%;
 }
 
+.network .spaceDotTwo {
+  display: none;
+}
+
 .spaceDotThree {
   right: 10%;
   bottom: 14%;
@@ -526,7 +551,7 @@
   cursor: pointer;
   // Zero-gravity float: drifts organically while slowly tumbling
   // counter-clockwise, rather than falling top-to-bottom.
-  animation: bubbleDrift 40s linear infinite;
+  animation: bubbleDrift 28s linear infinite;
   transition: filter 0.48s $ease-out-expo;
 
   // The animal, sitting behind the glass so the rim frames it.
@@ -988,7 +1013,7 @@
   pointer-events: none;
   color: rgba(255, 255, 255, 0.96);
   font-family: $font-display;
-  font-size: clamp(1rem, 1.55vw, 1.85rem);
+  font-size: clamp(1.15rem, 1.8vw, 2.1rem);
   font-weight: 900;
   line-height: 1.72;
   letter-spacing: 0.24em;
@@ -997,6 +1022,7 @@
   text-shadow:
     0 3px 0 rgba(255, 255, 255, 0.08),
     0 8px 18px rgba(0, 0, 0, 0.45);
+  -webkit-text-stroke: 0.15px rgba(43, 63, 152, 0.2);
   transform: translateX(-50%);
 
   // Keep each <p> on a single line so the copy renders as three clean rows.
@@ -1030,7 +1056,7 @@
   z-index: 1;
   pointer-events: none;
   opacity: 0.96;
-  animation: crowdDrift 19s ease-in-out infinite alternate;
+  animation: crowdDrift 28s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -1054,7 +1080,7 @@
   object-fit: cover;
   opacity: 0.92;
   filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.16));
-  animation: animalsRightToLeft 16s linear infinite alternate;
+  animation: animalsRightToLeft 9s linear infinite;
 }
 
 .crowd1 {
@@ -1167,7 +1193,7 @@
   z-index: 3;
   opacity: 0;
   overflow: hidden;
-  animation: animalsRightToLeft 20s linear infinite;
+  animation: animalsRightToLeft 18s linear infinite;
   will-change: transform;
 }
 
@@ -1180,7 +1206,7 @@
   height: var(--animal-h);
   pointer-events: auto;
   cursor: pointer;
-  animation: verticalLoop 11s ease-in-out infinite;
+  animation: verticalLoop 9s ease-in-out infinite;
   transition: filter 0.52s $ease-out-expo;
   will-change: transform, filter;
 
@@ -1621,24 +1647,24 @@
   top: 50%;
   width: var(--ring-size);
   height: var(--ring-size);
-  animation: animalOrbitCounterclockwise 50s linear infinite;
+  animation: animalOrbitCounterclockwise 42s linear infinite;
   border-radius: 50%;
   transform-origin: 50% 50%;
   will-change: transform;
 }
 
 .outerOrbit {
-  --ring-size: 116vw;
+  --ring-size: 112vw;
 }
 
 .middleOrbit {
-  --ring-size: 86vw;
+  --ring-size: 80vw;
 }
 
 // Inner ring pulled in so the animals hug the copy while still clearing the
 // middle ring with a little more gap.
 .innerOrbit {
-  --ring-size: 56vw;
+  --ring-size: 50vw;
 }
 
 // Large animals that fill the frame densely like the reference. The sprite art
@@ -1693,7 +1719,7 @@
   }
 
   .innerOrbit {
-    --ring-size: 48vmax;
+    --ring-size: 45vmax;
   }
 
   .animals .animalWrap {
