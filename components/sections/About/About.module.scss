@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "variables" as *;
 @use "mixins" as *;
 
@@ -1263,7 +1264,7 @@
   .animalB#{$i + 1} .animalB {
     background-position:
       calc(var(--animal-w) * #{0 - ($i % 5)})
-      calc(var(--animal-h) * #{0 - floor(calc($i / 5))});
+      calc(var(--animal-h) * #{0 - math.floor($i / 5)});
   }
 }
 
