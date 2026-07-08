@@ -14,14 +14,10 @@ import styles from "./About.module.scss";
 type StoryVariant =
   | "animals"
   | "network"
-  | "gallery"
   | "gather"
   | "project"
   | "brand";
 
-// Gather scene (shown before the leftward project scene): a static cluster of
-// animals (cropped from animals.webp, a 5x4 grid) above the girl. `cell` is the
-// 1-based sprite index; hover still grows each one.
 const GATHER_ARC = [
   { cell: 1, left: 41, top: 9, rotate: -14 }, // panda
   { cell: 11, left: 32, top: 20, rotate: -28 }, // grey tabby
@@ -51,9 +47,6 @@ const PROJECT_ANIMALS = Array.from({ length: 30 }, (_, index) => ({
   radius: null as string | null,
 }));
 
-// Each pastel blob is one crop from bubbles.webp via a `.bubbleN` sprite class.
-// Every scene lays its blobs out in a 106vw-wide tile, repeated at 0/106/212vw,
-// so the shared leftward scroll loop (projectLoopLeft, -106vw) never seams — the
 // blobs drift left just like the animal stream.
 type BubbleSpec = { variant: number; left: number; top: number; width: number };
 
@@ -153,13 +146,6 @@ const COPY_ASSETS = {
     height: 193,
     alt: "Fluffy HUGS NFT collection",
   },
-  gallery: {
-    src: "/scene/webp/tex/text.webp",
-    mobileSrc: "/scene/webp/tex/text.webp",
-    width: 340,
-    height: 193,
-    alt: "Fluffy HUGS NFT gallery",
-  },
 } satisfies Record<
   StoryVariant,
   {
@@ -170,23 +156,6 @@ const COPY_ASSETS = {
     alt: string;
   }
 >;
-const GALLERY_HUMANS = [
-  "/scene/webp/humans/img4.webp",
-  "/scene/webp/humans/img8.webp",
-  "/scene/webp/humans/img12.webp",
-];
-
-// Blue fish drifting through the gallery air (see reference). Positions are in
-// viewport units; each gets its own delay so they don't swim in lockstep.
-const GALLERY_FISH = [
-  { left: 31, top: 40, rotate: -18, delay: 0 },
-  { left: 43, top: 47, rotate: 28, delay: -1.6 },
-  { left: 39, top: 30, rotate: -52, delay: -3.1 },
-  { left: 64, top: 58, rotate: 12, delay: -4.4 },
-  { left: 12, top: 60, rotate: 58, delay: -2.2 },
-  { left: 71, top: 42, rotate: -8, delay: -5.5 },
-];
-
 function BubbleField({
   bubbles,
   className,
@@ -231,6 +200,10 @@ export default function About({
     { className: styles.middleOrbit, animals: MIDDLE_ORBIT_ANIMALS },
     { className: styles.innerOrbit, animals: INNER_ORBIT_ANIMALS },
   ];
+  const gatherDelay = (left: number, top: number) => {
+    const distance = Math.hypot(left - 50, top - 22);
+    return `${Math.round(distance * 24)}ms`;
+  };
 
   // Gather intro: flash particles.webp when the slide becomes active, then fade
   // it out to reveal the animal cluster + girl.
@@ -424,72 +397,6 @@ export default function About({
         </div>
       ) : null}
 
-      {variant === "gallery" ? (
-        <div className={`${styles.galleryScene} ${styles.reveal}`} aria-hidden="true">
-          <div className={styles.galleryRoom}>
-            <div className={styles.galleryCeiling}>
-              <span className={styles.ceilingWave} />
-              <span className={`${styles.ceilingBlob} ${styles.ceilingBlobGreen}`} />
-              <span className={`${styles.ceilingBlob} ${styles.ceilingBlobCyan}`} />
-            </div>
-            <div className={styles.galleryWall} />
-            <div className={styles.galleryFloor}>
-              <span className={`${styles.galleryPedestal} ${styles.galleryPedestalOne}`} />
-              <span className={`${styles.galleryPedestal} ${styles.galleryPedestalTwo}`} />
-              <span className={`${styles.galleryPedestal} ${styles.galleryPedestalThree}`} />
-            </div>
-            {GALLERY_FISH.map((fish, index) => (
-              <span
-                key={`fish-${index}`}
-                className={styles.galleryFish}
-                style={
-                  {
-                    left: `${fish.left}vw`,
-                    top: `${fish.top}%`,
-                    rotate: `${fish.rotate}deg`,
-                    animationDelay: `${fish.delay}s`,
-                  } as CSSProperties
-                }
-              />
-            ))}
-            {[0, 1, 2].map((index) => (
-              <figure
-                key={index}
-                className={`${styles.galleryFrame} ${styles[`galleryFrame${index + 1}`]}`}
-              >
-                <img
-                  src={GALLERY_HUMANS[index]}
-                  alt="Human portrait"
-                />
-                <span
-                  className={`${styles.galleryAnimal} ${styles[`animal${index * 4 + 2}`]}`}
-                >
-                  <span className={styles.animal} />
-                </span>
-                <figcaption>FluffyHUGS#{index === 0 ? "425" : index === 1 ? "1892" : "2758"}</figcaption>
-              </figure>
-            ))}
-            <span className={`${styles.galleryFloatAnimal} ${styles.galleryFloatOne} ${styles.animal3}`} onPointerEnter={pulseAnimal}>
-              <span className={styles.animal} />
-            </span>
-            <span className={`${styles.galleryFloatAnimal} ${styles.galleryFloatTwo} ${styles.animal10}`} onPointerEnter={pulseAnimal}>
-              <span className={styles.animal} />
-            </span>
-            <span className={`${styles.galleryFloatAnimal} ${styles.galleryFloatThree} ${styles.animal14}`} onPointerEnter={pulseAnimal}>
-              <span className={styles.animal} />
-            </span>
-            <span className={`${styles.galleryFloatAnimal} ${styles.galleryFloatFour} ${styles.animal7}`} onPointerEnter={pulseAnimal}>
-              <span className={styles.animal} />
-            </span>
-            <div className={styles.galleryCopy}>
-              <p>種類のパーツを組み合わせから</p>
-              <p>世界にピッタリな動物たちを生成してる</p>
-              <p>Fluffy HUGSを探してください</p>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
       {variant === "project" ? (
         <BubbleField
           bubbles={PROJECT_BUBBLES}
@@ -501,7 +408,7 @@ export default function About({
         <div className={styles.gatherScene}>
           <div
             className={`${styles.gatherArc} ${styles.reveal} ${
-              showParticles ? styles.gatherArcIntro : ""
+              showParticles ? styles.gatherArcIntro : styles.gatherArcReveal
             }`}
             aria-hidden="true"
           >
@@ -515,6 +422,7 @@ export default function About({
                     left: `${animal.left}vw`,
                     top: `${animal.top}%`,
                     rotate: `${animal.rotate}deg`,
+                    "--gather-delay": gatherDelay(animal.left, animal.top),
                   } as CSSProperties
                 }
               >
@@ -543,10 +451,7 @@ export default function About({
         </div>
       ) : null}
 
-      {variant !== "network" &&
-      variant !== "brand" &&
-      variant !== "gallery" &&
-      variant !== "gather" ? (
+      {variant !== "network" && variant !== "brand" && variant !== "gather" ? (
         <div className={styles.walkGroup}>
           <span className={styles.human} aria-hidden="true">
             <img src="/loading.webp" alt="" width={300} height={300} />

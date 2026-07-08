@@ -5,7 +5,7 @@ Next.js/React recreation of the Fluffy HUGS landing experience from the frontend
 ## What it does
 
 - Full-screen preloader
-- Six-slide story deck: animals, gather, project, brand, network, hero
+- Five-slide story deck: animals, gather, project, brand, network
 - Fixed social links and a "view collection" CTA
 - Wheel and keyboard navigation between slides
 - GSAP + Lenis motion with SCSS Modules and TypeScript

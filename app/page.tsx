@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Preloader from "@/components/sections/Preloader";
-import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import styles from "./page.module.scss";
 
-const STORY_SLIDES = 6;
+const STORY_SLIDES = 5;
 
 const SOCIALS = [
   { src: "/logo/discord.svg", label: "Discord" },
@@ -183,9 +182,6 @@ export default function Home() {
         </section>
         <section className={slideClass(4)} aria-hidden={activeSlide !== 4}>
           <About active={loaded && activeSlide === 4} variant="network" />
-        </section>
-        <section className={slideClass(5)} aria-hidden={activeSlide !== 5}>
-          <Hero start={loaded} />
         </section>
       </main>
       <div
