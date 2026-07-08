@@ -123,7 +123,7 @@ export default function Home() {
       {loaded && (
         <header
           className={`${styles.header} ${
-            activeSlide === 1 || activeSlide === 4 ? styles.headerLight : ""
+            activeSlide === 1 || activeSlide === 2 ? styles.headerLight : ""
           }`}
           aria-hidden="true"
         >
@@ -182,16 +182,16 @@ export default function Home() {
           <About active={loaded && activeSlide === 1} variant="network" />
         </section>
         <section className={slideClass(2)} aria-hidden={activeSlide !== 2}>
-          <About active={loaded && activeSlide === 2} variant="brand" />
+          <About active={loaded && activeSlide === 2} variant="gallery" />
         </section>
         <section className={slideClass(3)} aria-hidden={activeSlide !== 3}>
           <About active={loaded && activeSlide === 3} variant="gather" />
         </section>
         <section className={slideClass(4)} aria-hidden={activeSlide !== 4}>
-          <About active={loaded && activeSlide === 4} variant="gallery" />
+          <About active={loaded && activeSlide === 4} variant="project" />
         </section>
         <section className={slideClass(5)} aria-hidden={activeSlide !== 5}>
-          <About active={loaded && activeSlide === 5} variant="project" />
+          <About active={loaded && activeSlide === 5} variant="brand" />
         </section>
         <section className={slideClass(6)} aria-hidden={activeSlide !== 6}>
           <Hero start={loaded} />

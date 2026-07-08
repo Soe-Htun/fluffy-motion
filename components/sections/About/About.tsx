@@ -13,11 +13,11 @@ import styles from "./About.module.scss";
 
 type StoryVariant =
   | "animals"
+  | "network"
+  | "gallery"
   | "gather"
   | "project"
-  | "brand"
-  | "gallery"
-  | "network";
+  | "brand";
 
 // Gather scene (shown before the leftward project scene): a static cluster of
 // animals (cropped from animals.webp, a 5x4 grid) above the girl. `cell` is the
@@ -180,6 +180,17 @@ const GALLERY_HUMANS = [
   "/scene/webp/humans/img12.webp",
 ];
 
+// Blue fish drifting through the gallery air (see reference). Positions are in
+// viewport units; each gets its own delay so they don't swim in lockstep.
+const GALLERY_FISH = [
+  { left: 31, top: 40, rotate: -18, delay: 0 },
+  { left: 43, top: 47, rotate: 28, delay: -1.6 },
+  { left: 39, top: 30, rotate: -52, delay: -3.1 },
+  { left: 64, top: 58, rotate: 12, delay: -4.4 },
+  { left: 12, top: 60, rotate: 58, delay: -2.2 },
+  { left: 71, top: 42, rotate: -8, delay: -5.5 },
+];
+
 function BubbleField({
   bubbles,
   className,
@@ -325,9 +336,7 @@ export default function About({
           <span className={`${styles.spacePlanet} ${styles.spacePlanetThree}`} />
           <span className={`${styles.spacePlanet} ${styles.spacePlanetFour}`} />
           <span className={`${styles.spacePlanet} ${styles.spacePlanetFive}`} />
-          <span className={`${styles.orbitLine} ${styles.orbitLineOne}`} />
           <span className={`${styles.spaceOrbitPlanet} ${styles.spaceOrbitPlanetOne}`} />
-          <span className={`${styles.spaceOrbitPlanet} ${styles.spaceOrbitPlanetTwo}`} />
           <span className={`${styles.spaceOrbitPlanet} ${styles.spaceOrbitPlanetThree}`} />
           <span className={`${styles.spaceDot} ${styles.spaceDotOne}`} />
           <span className={`${styles.spaceDot} ${styles.spaceDotTwo}`} />
@@ -422,8 +431,31 @@ export default function About({
       {variant === "gallery" ? (
         <div className={`${styles.galleryScene} ${styles.reveal}`} aria-hidden="true">
           <div className={styles.galleryRoom}>
-            <span className={`${styles.galleryPedestal} ${styles.galleryPedestalOne}`} />
-            <span className={`${styles.galleryPedestal} ${styles.galleryPedestalTwo}`} />
+            <div className={styles.galleryCeiling}>
+              <span className={styles.ceilingWave} />
+              <span className={`${styles.ceilingBlob} ${styles.ceilingBlobGreen}`} />
+              <span className={`${styles.ceilingBlob} ${styles.ceilingBlobCyan}`} />
+            </div>
+            <div className={styles.galleryWall} />
+            <div className={styles.galleryFloor}>
+              <span className={`${styles.galleryPedestal} ${styles.galleryPedestalOne}`} />
+              <span className={`${styles.galleryPedestal} ${styles.galleryPedestalTwo}`} />
+              <span className={`${styles.galleryPedestal} ${styles.galleryPedestalThree}`} />
+            </div>
+            {GALLERY_FISH.map((fish, index) => (
+              <span
+                key={`fish-${index}`}
+                className={styles.galleryFish}
+                style={
+                  {
+                    left: `${fish.left}vw`,
+                    top: `${fish.top}%`,
+                    rotate: `${fish.rotate}deg`,
+                    animationDelay: `${fish.delay}s`,
+                  } as CSSProperties
+                }
+              />
+            ))}
             {[0, 1, 2].map((index) => (
               <figure
                 key={index}
