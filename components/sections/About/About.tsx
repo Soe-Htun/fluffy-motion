@@ -33,18 +33,12 @@ const ANIMALS = Array.from({ length: 15 }, (_, index) => ({
   id: index,
   className: `animal${index + 1}`,
   lane: `lane${index + 1}`,
-  ring: "",
-  angle: null as number | null,
-  radius: null as string | null,
 }));
 
 const PROJECT_ANIMALS = Array.from({ length: 30 }, (_, index) => ({
   id: index,
   className: `animal${(index % 15) + 1}`,
   lane: `projectLane${index + 1}`,
-  ring: "",
-  angle: null as number | null,
-  radius: null as string | null,
 }));
 
 // blobs drift left just like the animal stream.
@@ -64,9 +58,6 @@ const PROJECT_BUBBLES: readonly BubbleSpec[] = [
   { variant: 5, left: 82, top: 66, width: 13 },
   { variant: 4, left: 92, top: 32, width: 10 },
 ];
-
-// Blobs rising bottom-to-top behind the brand logo, each a crop from bubbles.webp
-// with its own column, speed and stagger so they never pulse in sync.
 type RiseBubbleSpec = {
   variant: number;
   left: number;
@@ -90,15 +81,13 @@ const orbitPercent = (deg: number, fn: (radians: number) => number) =>
 const OUTER_ORBIT_ANIMALS = Array.from({ length: 18 }, (_, index) => ({
   id: index,
   className: `animal${(index % 15) + 1}`,
-  ring: "outerRing",
   angle: (index * 360) / 18 - 6,
 }));
 
-const MIDDLE_ORBIT_ANIMALS = Array.from({ length: 14 }, (_, index) => ({
+const MIDDLE_ORBIT_ANIMALS = Array.from({ length: 18 }, (_, index) => ({
   id: index + 100,
   className: `animal${((index * 4 + 2) % 15) + 1}`,
-  ring: "middleRing",
-  angle: (index * 360) / 14 + 13,
+  angle: (index * 360) / 18 + 13,
 }));
 
 const INNER_ANIMAL_CLASSES = [9, 4, 1, 3, 5, 10, 11, 12, 14];
@@ -106,7 +95,6 @@ const INNER_ANIMAL_CLASSES = [9, 4, 1, 3, 5, 10, 11, 12, 14];
 const INNER_ORBIT_ANIMALS = INNER_ANIMAL_CLASSES.map((n, index) => ({
   id: index + 200,
   className: `animal${n}`,
-  ring: "innerRing",
   angle: (index * 360) / INNER_ANIMAL_CLASSES.length + 8,
 }));
 
@@ -174,9 +162,9 @@ function BubbleField({
             }`}
             style={
               {
-                left: `${offset + bubble.left}vw`,
+                left: `${offset + bubble.left}cqw`,
                 top: `${bubble.top}%`,
-                width: `${bubble.width}vw`,
+                width: `${bubble.width}cqw`,
               } as CSSProperties
             }
           />
@@ -215,6 +203,25 @@ export default function About({
     return () => window.clearTimeout(timer);
   }, [active, variant]);
 
+  // On mobile/tablet (<=1024px) the stage becomes a fixed design canvas and uses
+  // this scale so the desktop composition is preserved, just resized to fit (see
+  // the .stage @media block in About.module.scss). On desktop the stage fills the
+  // viewport fluidly and this value is unused. `max` (cover) fills the screen with
+  // no blank bars, cropping the outermost edges; the dimensions MUST match
+  // .stage's canvas.
+  const STAGE_W = 1440;
+  const STAGE_H = 1046;
+  const [stageScale, setStageScale] = useState(1);
+  useEffect(() => {
+    const update = () =>
+      setStageScale(
+        Math.max(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H)
+      );
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
   const pulseAnimal = (event: PointerEvent<HTMLElement>) => {
     const target = event.currentTarget;
     target.classList.remove(styles.animalPulse);
@@ -234,30 +241,72 @@ export default function About({
     const root = rootRef.current;
     if (!root || !active) return;
 
-    const targets = gsap.utils.toArray<HTMLElement>(
-      root.querySelectorAll(`.${styles.reveal}`)
-    );
+    const reduce = prefersReducedMotion();
+    const stream = root.querySelector<HTMLElement>(`.${styles.animalStream}`);
+    const isAnimals = variant === "animals";
 
-    if (prefersReducedMotion()) {
-      gsap.set(targets, { opacity: 1, y: 0 });
-      return;
-    }
+    // For the animals slide the stream itself no longer block-fades — its sprites
+    // pop in center-out instead — so keep it out of the generic reveal batch.
+    const revealTargets = gsap.utils
+      .toArray<HTMLElement>(root.querySelectorAll(`.${styles.reveal}`))
+      .filter((el) => !(isAnimals && el === stream));
 
-    gsap.context(() => {
+    const ctx = gsap.context(() => {
+      if (reduce) {
+        gsap.set(revealTargets, { opacity: 1, y: 0 });
+      } else {
+        gsap.fromTo(
+          revealTargets,
+          { opacity: 0, y: 52 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.95,
+            stagger: 0.1,
+            ease: "expo.out",
+          }
+        );
+      }
+
+      if (!isAnimals || !stream) return;
+      const sprites = gsap.utils.toArray<HTMLElement>(
+        stream.querySelectorAll(`.${styles.animal}`)
+      );
+
+      gsap.set(stream, { opacity: 1, y: 0 });
+
+      if (reduce) {
+        gsap.set(sprites, { opacity: 1, scale: 1, y: 0 });
+        return;
+      }
+
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const ordered = sprites
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          const dx = r.left + r.width / 2 - cx;
+          const dy = r.top + r.height / 2 - cy;
+          return { el, dist: Math.hypot(dx, dy) };
+        })
+        .sort((a, b) => a.dist - b.dist)
+        .map((item) => item.el);
+
       gsap.fromTo(
-        targets,
-        { opacity: 0, y: 52 },
+        ordered,
+        { opacity: 0, scale: 0.6, y: -8 },
         {
           opacity: 1,
+          scale: 1,
           y: 0,
-          duration: 0.95,
-          stagger: 0.1,
-          ease: "expo.out",
+          duration: 0.4,
+          ease: "back.out(1.6)",
+          stagger: { amount: 1 },
         }
       );
     }, root);
 
-    return undefined;
+    return () => ctx.revert();
   }, [active, variant]);
 
   const waveText = (text: string) => {
@@ -298,6 +347,10 @@ export default function About({
 
   return (
     <section className={`${styles.about} ${styles[variant]}`} ref={rootRef}>
+      <div
+        className={styles.stage}
+        style={{ "--stage-scale": stageScale } as CSSProperties}
+      >
       {variant === "network" ? (
         <div className={`${styles.spaceScene} ${styles.reveal}`} aria-hidden="true">
           <span className={`${styles.spacePlanet} ${styles.spacePlanetOne}`} />
@@ -306,6 +359,7 @@ export default function About({
           <span className={`${styles.spacePlanet} ${styles.spacePlanetFour}`} />
           <span className={`${styles.spacePlanet} ${styles.spacePlanetFive}`} />
           <span className={`${styles.spaceOrbitPlanet} ${styles.spaceOrbitPlanetOne}`} />
+          <span className={`${styles.spaceOrbitPlanet} ${styles.spaceOrbitPlanetTwo}`} />
           <span className={`${styles.spaceOrbitPlanet} ${styles.spaceOrbitPlanetThree}`} />
           <span className={`${styles.spaceDot} ${styles.spaceDotOne}`} />
           <span className={`${styles.spaceDot} ${styles.spaceDotTwo}`} />
@@ -371,8 +425,8 @@ export default function About({
                 }`}
                 style={
                   {
-                    left: `${bubble.left}vw`,
-                    width: `${bubble.width}vw`,
+                    left: `${bubble.left}cqw`,
+                    width: `${bubble.width}cqw`,
                     animationDuration: `${bubble.duration}s`,
                     animationDelay: `${bubble.delay}s`,
                   } as CSSProperties
@@ -419,7 +473,7 @@ export default function About({
                 onPointerEnter={pulseAnimal}
                 style={
                   {
-                    left: `${animal.left}vw`,
+                    left: `${animal.left}cqw`,
                     top: `${animal.top}%`,
                     rotate: `${animal.rotate}deg`,
                     "--gather-delay": gatherDelay(animal.left, animal.top),
@@ -502,7 +556,6 @@ export default function About({
                   className={[
                     styles.animalWrap,
                     styles[animal.className],
-                    animal.ring ? styles[animal.ring] : "",
                   ].join(" ")}
                   onPointerEnter={pulseAnimal}
                   style={
@@ -544,6 +597,7 @@ export default function About({
         alt=""
         aria-hidden="true"
       />
+      </div>
       <img
         className={styles.noise}
         src="/scene/webp/noise.png"

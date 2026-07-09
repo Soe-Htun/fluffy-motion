@@ -145,6 +145,8 @@
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
+  // Smooth crossfade between scenes instead of a hard cut masked by a white flash.
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .activeSlide {
@@ -160,6 +162,12 @@
 
 .inactiveSlide {
   z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
 }
 .veil {
   position: fixed;

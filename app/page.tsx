@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Preloader from "@/components/sections/Preloader";
 import About from "@/components/sections/About";
 import styles from "./page.module.scss";
@@ -21,7 +21,6 @@ export default function Home() {
   const [previousSlide, setPreviousSlide] = useState(0);
   // White veil: opaque on first paint and fades out once the app is ready.
   const [veil, setVeil] = useState(true);
-  const skipFirstVeil = useRef(true);
 
   useEffect(() => {
     document.body.dataset.loading = loaded ? "false" : "true";
@@ -34,18 +33,6 @@ export default function Home() {
   useEffect(() => {
     if (loaded) setVeil(false);
   }, [loaded]);
-
-  // Flash white between slides for the same transition feel as before.
-  useEffect(() => {
-    if (!loaded) return;
-    if (skipFirstVeil.current) {
-      skipFirstVeil.current = false;
-      return;
-    }
-    setVeil(true);
-    const timer = window.setTimeout(() => setVeil(false), 200);
-    return () => window.clearTimeout(timer);
-  }, [activeSlide, loaded]);
 
   useEffect(() => {
     if (!loaded) return;
