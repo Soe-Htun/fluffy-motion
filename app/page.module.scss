@@ -168,11 +168,6 @@
   z-index: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .slide {
-    transition: none;
-  }
-}
 .veil {
   position: fixed;
   inset: 0;
@@ -186,15 +181,6 @@
 .veilShow {
   opacity: 1;
   transition: opacity 0.2s ease;
-}
-
-// No fade / flash for users who prefer reduced motion.
-@media (prefers-reduced-motion: reduce) {
-  .veil,
-  .veilShow {
-    opacity: 0;
-    transition: none;
-  }
 }
 
 @keyframes socialIn {

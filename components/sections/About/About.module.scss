@@ -1780,16 +1780,6 @@
   }
 }
 
-@include reduced-motion {
-  .animalStream,
-  .walkGroup {
-    animation: none;
-  }
-
-  .human {
-    animation: none;
-  }
-}
 @keyframes waveChar {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
@@ -1855,16 +1845,3 @@
   }
 }
 
-@include reduced-motion {
-  .animalCopy .char,
-  .spaceCopy .char {
-    animation: none;
-    transform: none;
-  }
-
-  .gatherArcReveal .animalB {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}

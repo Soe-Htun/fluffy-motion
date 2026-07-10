@@ -30,16 +30,5 @@ button {
   font: inherit;
 }
 
-/* Honor reduced-motion globally as a safety net beyond the JS gating. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-}
+/* Animations intentionally always play, even when the device requests reduced
+   motion, so the experience is identical on desktop and mobile. */

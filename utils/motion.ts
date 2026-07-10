@@ -1,7 +1,5 @@
-// SSR-safe reduced-motion check. For reactive UI use the useReducedMotion hook.
+// Animations always play (desktop and mobile alike), so this intentionally
+// reports false regardless of the device's reduced-motion preference.
 export function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  return false;
 }
