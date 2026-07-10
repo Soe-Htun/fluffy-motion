@@ -28,6 +28,10 @@
   filter: brightness(0) invert(1);
 }
 
+.headerHidden {
+  opacity: 0;
+}
+
 .social {
   position: fixed;
   left: clamp(0.7rem, 2.2vw, 3rem);

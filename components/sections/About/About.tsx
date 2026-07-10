@@ -78,10 +78,12 @@ const BRAND_BUBBLES: readonly RiseBubbleSpec[] = [
 const orbitPercent = (deg: number, fn: (radians: number) => number) =>
   Math.round((50 + fn((deg * Math.PI) / 180) * 50) * 1000) / 1000;
 
-const OUTER_ORBIT_ANIMALS = Array.from({ length: 18 }, (_, index) => ({
+const OUTER_ORBIT_COUNT = 24;
+
+const OUTER_ORBIT_ANIMALS = Array.from({ length: OUTER_ORBIT_COUNT }, (_, index) => ({
   id: index,
   className: `animal${(index % 15) + 1}`,
-  angle: (index * 360) / 18 - 6,
+  angle: (index * 360) / OUTER_ORBIT_COUNT - 6,
 }));
 
 const MIDDLE_ORBIT_ANIMALS = Array.from({ length: 18 }, (_, index) => ({

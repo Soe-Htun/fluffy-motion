@@ -357,10 +357,24 @@
   top: 42%;
   z-index: 5;
   display: block;
-  width: min(1320px, 72cqw);
+  width: min(980px, 54cqw);
   height: auto;
   opacity: 1;
   transform: translate(-50%, -50%);
+}
+
+// Shrink the wordmark on cover-cropped mobile so it stays fully visible.
+@media (max-width: 1024px) {
+  .brandWord {
+    width: min(980px, 42cqw);
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .brandWord {
+    top: 40%;
+    width: min(980px, 28cqw);
+  }
 }
 
 .brandHuman {
@@ -427,16 +441,16 @@
 }
 
 .spacePlanetThree {
-  right: 3%;
+  right: 6%;
   bottom: -4%;
   width: min(390px, 20cqw);
   background-image: url("/scene/webp/tex/planets/planet-2.webp");
 }
 
 .spacePlanetFour {
-  right: 5%;
-  top: 8%;
-  width: min(300px, 16cqw);
+  right: 6%;
+  top: 5%;
+  width: min(220px, 12cqw);
   aspect-ratio: 1;
   border-radius: 0;
   background-image: url("/scene/webp/tex/planets/planet-3.webp");
@@ -462,29 +476,28 @@
   opacity: 0.96;
 }
 
+// planet-7 dotted trail sits top-right (planet-4 already carries its own ring).
 .spaceOrbitPlanetOne {
-  // Concentric with the solid circle planet (planet-4 / .spacePlanetOne) so the
-  // dotted ring wraps around it. Its center is matched to planet-4's center:
-  // planet-4 center = (2% + w4/2, 6% + w4/2); subtract this planet's half-width
-  // to get its top-left. w4 = min(430px, 23cqw), this = min(760px, 44cqw).
-  left: calc(2% + (min(430px, 23cqw) - min(760px, 44cqw)) / 2);
-  top: calc(0% + (min(430px, 23cqw) - min(760px, 44cqw)) / 2);
+  right: -6%;
+  top: -8%;
   width: min(730px, 38cqw);
   background-image: url("/scene/webp/tex/planets/planet-7.webp");
 }
 
+// Large dotted world-path trails anchored in the right corners (planet-9 top,
+// planet-8 bottom), sweeping across the scene like the original.
 .spaceOrbitPlanetTwo {
   right: -3%;
   top: -3%;
   width: min(560px, 32cqw);
-  background-image: url("/scene/webp/tex/planets/planet-8.webp");
+  background-image: url("/scene/webp/tex/planets/planet-9.webp");
 }
 
 .spaceOrbitPlanetThree {
   right: -4%;
   bottom: -4%;
   width: min(560px, 32cqw);
-  background-image: url("/scene/webp/tex/planets/planet-9.webp");
+  background-image: url("/scene/webp/tex/planets/planet-8.webp");
 }
 
 .spaceDot {
@@ -585,9 +598,10 @@
 }
 
 .bubbleAnimal {
-  --bubble-size: clamp(155px, 10.8cqw, 235px);
-  --animal-w: clamp(165px, 11.8cqw, 260px);
-  --animal-h: clamp(206px, 14.75cqw, 325px);
+  // cqw sizing keeps the glass the same size on desktop and mobile (80–150px).
+  --bubble-size: clamp(80px, 8.5cqw, 150px);
+  --animal-w: clamp(89px, 9.4cqw, 167px);
+  --animal-h: clamp(111px, 11.7cqw, 208px);
   z-index: 3;
   display: block;
   // Helmet and animal are sized independently so the animal can hang below the
@@ -736,6 +750,58 @@
       color: #b7c2ff;
       animation: none;
       transform: scale(1.15) translateY(-4px);
+    }
+  }
+}
+
+// Let the network stage fill the viewport and reflow by % so its edge planets
+// aren't cover-cropped off screen on mobile.
+@media (max-width: 1024px) {
+  .network .stage {
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+}
+
+// Portrait is narrow, so shrink the caption to keep its lines on screen.
+@media (max-width: 1024px) and (orientation: portrait) {
+  // Enlarge the top-left purple planet to match the reference.
+  .spacePlanetOne {
+    width: 30cqw;
+  }
+
+  .spacePlanetTwo {
+    width: 26cqw;
+  }
+
+  // Enlarge the top-right sun to match the reference.
+  .spacePlanetFour {
+    width: 22cqw;
+  }
+
+  // Pull the girl + pink planet on screen and enlarge them.
+  .spaceHuman {
+    right: -4%;
+    bottom: 13%;
+    width: min(610px, 50cqw);
+  }
+
+  .spacePlanetThree {
+    right: 3%;
+    bottom: 3%;
+    width: 34cqw;
+  }
+
+  .spaceCopy {
+    bottom: 27%;
+    font-size: clamp(0.72rem, 3.3cqw, 1.05rem);
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+
+    p {
+      gap: 0.02em;
     }
   }
 }

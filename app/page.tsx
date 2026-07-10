@@ -42,6 +42,22 @@ export default function Home() {
       locked = false;
     };
 
+    // `direction` > 0 advances to the next slide, < 0 goes back.
+    const go = (direction: number) => {
+      if (locked) return;
+      locked = true;
+      window.setTimeout(unlock, 900);
+
+      setActiveSlide((current) => {
+        const next =
+          direction > 0
+            ? (current + 1) % STORY_SLIDES
+            : (current - 1 + STORY_SLIDES) % STORY_SLIDES;
+        if (current !== next) setPreviousSlide(current);
+        return next;
+      });
+    };
+
     const onWheel = (event: WheelEvent) => {
       const intent =
         Math.abs(event.deltaX) > Math.abs(event.deltaY)
@@ -50,43 +66,53 @@ export default function Home() {
       if (Math.abs(intent) < 8) return;
 
       event.preventDefault();
-      if (locked) return;
-      locked = true;
-      window.setTimeout(unlock, 900);
-
-      setActiveSlide((current) => {
-        const next =
-          intent > 0
-            ? (current + 1) % STORY_SLIDES
-            : (current - 1 + STORY_SLIDES) % STORY_SLIDES;
-        if (current !== next) setPreviousSlide(current);
-        return next;
-      });
+      go(intent);
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "ArrowDown" || event.key === "PageDown") {
-        setActiveSlide((current) => {
-          const next = (current + 1) % STORY_SLIDES;
-          if (current !== next) setPreviousSlide(current);
-          return next;
-        });
-      }
-      if (event.key === "ArrowUp" || event.key === "PageUp") {
-        setActiveSlide((current) => {
-          const next = (current - 1 + STORY_SLIDES) % STORY_SLIDES;
-          if (current !== next) setPreviousSlide(current);
-          return next;
-        });
-      }
+      if (event.key === "ArrowDown" || event.key === "PageDown") go(1);
+      if (event.key === "ArrowUp" || event.key === "PageUp") go(-1);
+    };
+
+    // Touch swipe for phones/tablets — mobile browsers don't emit `wheel`.
+    // Swiping up or left advances (like scrolling down); down or right goes back.
+    let startX = 0;
+    let startY = 0;
+    const SWIPE_THRESHOLD = 40;
+
+    const onTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      startX = touch.clientX;
+      startY = touch.clientY;
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      // Stop the page from rubber-banding / pull-to-refresh while swiping slides.
+      if (event.cancelable) event.preventDefault();
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+      const dominant = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+      if (Math.abs(dominant) < SWIPE_THRESHOLD) return;
+      // Finger moving up/left (negative delta) means "forward".
+      go(-dominant);
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
 
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
     };
   }, [loaded]);
 
@@ -104,7 +130,9 @@ export default function Home() {
       {!loaded && <Preloader onComplete={handleLoaded} />}
       {loaded && (
         <header
-          className={`${styles.header} ${activeSlide === 4 ? styles.headerLight : ""}`}
+          className={`${styles.header} ${activeSlide === 4 ? styles.headerLight : ""} ${
+            activeSlide === 3 ? styles.headerHidden : ""
+          }`}
           aria-hidden="true"
         >
           <img
